@@ -187,9 +187,9 @@
             "Lønnskalkulator": "Salary Calculator",
             "Privatøkonomi": "Personal Finance",
             "Budsjett, lån, sparing & buffer": "Budget, loans, savings & emergency fund",
-            "Gratis kalkulatorer for CNC-maskinering, verktøytabeller, lønn, privatøkonomi, strøm, materialmengder og datoer.": "Free calculators for CNC machining, tool tables, salary, personal finance, power, material quantities and dates.",
+            "Gratis kalkulatorer for CNC-maskinering, verkstedverktøy, lønn, privatøkonomi, strøm, materialmengder og datoer.": "Free calculators for CNC machining, workshop tools, salary, personal finance, power, material quantities and dates.",
             "Maskinering": "Machining",
-            "Verktøytabeller": "Tool Tables",
+            "Verkstedverktøy": "Workshop Tools",
             "Strøm & Elbil": "Power & EV",
             "Forside": "Home",
             "Skift & lønn": "Shifts & Pay",
@@ -457,8 +457,7 @@
             "Lønn, Skift & Timebank": "Salary, Shifts & Timebank",
             "Full kontroll på fastlønn, overtid, avspasering, fagforening og skatt.": "Full control of base salary, overtime, time off, union deduction and tax.",
             "Sentermating ved sirkulærfresing, gjengediameter, Vc/RPM, tynn spon og C-akse.": "Center feed for circular milling, thread diameter, Vc/RPM, chip thinning and C-axis.",
-            "Verktøytabeller & Matte": "Tool Tables & Math",
-            "Materialdatabank, kjernebor M3–M36, ISO-pasninger, Brix kjølevæske, PCD og trigonometri.": "Material database, tap drills M3–M36, ISO fits, Brix coolant, PCD and trigonometry.",
+            "Skjæredata, kjøling, gjenger, pasninger, vekt, geometri og konvertering.": "Cutting data, coolant, threads, fits, weight, geometry and conversions.",
             "Apparatkostnader, ladetid, drivstoffbesparelse og vintertap.": "Appliance power cost, charging time, fuel savings and winter range loss.",
             "Mengder til prosjekter, blandinger og oppskrifter": "Amounts for projects, mixes and recipes",
             "Velg hva du vil beregne": "Choose what to calculate",
@@ -763,8 +762,8 @@
             "Grader/MIN:": "Degrees/MIN:",
             "Omdr/min:": "Rev/min:",
 
-            // Verktøytabeller
-            "Materialdata, Gjenger, Pasninger, Vekt & Geometri": "Materials, Threads, Fits, Weight & Geometry",
+            // Verkstedverktøy
+            "Skjæredata, Gjenger, Pasninger, Vekt & Geometri": "Cutting Data, Threads, Fits, Weight & Geometry",
             "⚡ Skjæredata & Kjøling": "⚡ Cutting Data & Coolant",
             "🔩 Gjenger & Bolter": "🔩 Threads & Bolts",
             "🎯 Pasninger & Kilespor": "🎯 ISO Fits & Keyways",
@@ -1053,11 +1052,11 @@
                 : 'Verkstedsportalen – kalkulatorer for verksted og hverdag';
             document.querySelector('meta[name="description"]')?.setAttribute('content', currentLang === 'en'
                 ? 'Free tools for the workshop and everyday life: CNC calculators, tool tables, salary, power and EV, quantities and date/time.'
-                : 'Gratis verktøy for verksted og hverdag: CNC-kalkulator, verktøytabeller, lønnskalkulator, strøm og elbil, mengder og dato/tid.');
+                : 'Gratis verktøy for verksted og hverdag: CNC-kalkulator, verkstedverktøy, lønnskalkulator, strøm og elbil, mengder og dato/tid.');
             document.querySelector('meta[property="og:title"]')?.setAttribute('content', title?.text || '');
             document.querySelector('meta[property="og:description"]')?.setAttribute('content', currentLang === 'en'
                 ? 'Free tools for the workshop and everyday life: CNC, tool tables, salary, power, quantities and date/time.'
-                : 'Gratis verktøy for verksted og hverdag: CNC, verktøytabeller, lønn, strøm, mengder og dato/tid.');
+                : 'Gratis verktøy for verksted og hverdag: CNC, verkstedverktøy, lønn, strøm, mengder og dato/tid.');
             document.querySelector('meta[property="og:locale"]')?.setAttribute('content', currentLang === 'en' ? 'en_GB' : 'nb_NO');
         }
 
@@ -1404,9 +1403,9 @@
             { title: 'Konus- & Fase-kalkulator', titleEn: 'Taper & Chamfer Calculator', keys: 'konus fase vinkel dreiing 45 grader 1:10 1:20 taper chamfer angle turning', tab: 'cnc', sub: 'turning', card: 'card-cnc-taper' },
             { title: 'C-Akse Gradering (Grader/min)', titleEn: 'C-Axis Rotary Feed (Deg/min)', keys: 'c-akse grader omkrets dreiing c-axis degrees circumference rotary', tab: 'cnc', sub: 'turning', card: 'card-cnc-caxis' },
             { title: 'Materialdatabank (HM Verktøy)', titleEn: 'Material Database (Carbide Tools)', keys: 'materiale s355 rustfritt 316 duplex alu skjærehastighet material stainless aluminum', tab: 'tools', sub: 'data' },
-            { title: 'Borespiss-kompensasjon', titleEn: 'Drill Point Compensation', keys: 'bor spissvinkel 140 118 boredybde z-dybde drill point angle depth', tab: 'tools', sub: 'data' },
+            { title: 'Borespiss-kompensasjon', titleEn: 'Drill Point Compensation', keys: 'bor spissvinkel 140 118 boredybde z-dybde drilling drill point angle depth', tab: 'cnc', sub: 'milling', card: 'card-cnc-drill' },
             { title: 'Kjølevæske & Refraktometer (Brix)', titleEn: 'Coolant & Refractometer (Brix)', keys: 'kjølevæske brix olje emulsjon refraktometer coolant oil concentration', tab: 'tools', sub: 'data' },
-            { title: 'Overflateruhet (Ra / Rz)', titleEn: 'Theoretical Surface Roughness (Ra / Rz)', keys: 'ruhet ra rz neseradius slettdreiing surface roughness nose radius finish', tab: 'tools', sub: 'data' },
+            { title: 'Overflateruhet (Ra / Rz)', titleEn: 'Theoretical Surface Roughness (Ra / Rz)', keys: 'ruhet ra rz neseradius slettdreiing surface roughness nose radius finish', tab: 'cnc', sub: 'turning', card: 'card-cnc-roughness' },
             { title: 'Gjenge- & Kjernebor-tabell (M3–M36 / BSP)', titleEn: 'Thread & Tap Drill Table (M3–M36 / BSP)', keys: 'gjenger kjernebor m10 m12 formtapp rulletapp bsp rørgjenger tap drill roll form thread', tab: 'tools', sub: 'threads' },
             { title: 'Metriske Gjengetoleranser (6H / 6g)', titleEn: 'Metric Thread Tolerances (6H / 6g)', keys: '6h 6g mellomdiameter gjengetoleranse pitch diameter thread tolerance', tab: 'tools', sub: 'threads' },
             { title: 'Tiltrekkingsmoment & Nøkkelvidde Bolter (M4–M36)', titleEn: 'Bolt Tightening Torque & Wrench Size (M4–M36)', keys: 'moment nm bolt unbrako nøkkelvidde 8.8 10.9 12.9 a4 torque wrench hex socket', tab: 'tools', sub: 'threads', card: 'card-tools-torque' },
