@@ -1558,7 +1558,6 @@
                 setTimeout(() => {
                     const cardEl = document.getElementById(item.card);
                     if (cardEl) {
-                        cardEl.classList.remove('card-collapsed');
                         if (cardEl.tagName === 'DETAILS') cardEl.open = true;
                         cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
                         cardEl.classList.add('card-search-highlight');
@@ -1568,31 +1567,21 @@
             }
         }
 
-        function initSammenleggbareKort() {
+        function initKortNotatknapper() {
             document.querySelectorAll('.pers-input > h3').forEach((h3) => {
-                if (h3.dataset.collapseReady) return;
-                h3.dataset.collapseReady = '1';
-                h3.classList.add('cursor-pointer', 'select-none', 'justify-between', 'gap-2');
+                if (h3.dataset.cardActionsReady) return;
+                h3.dataset.cardActionsReady = '1';
+                h3.classList.add('justify-between', 'gap-2');
                 const titleContent = h3.innerHTML;
                 const noteBtnLabel = currentLang === 'en' ? '+ Note' : '+ Notat';
                 const noteBtnTitle = currentLang === 'en' ? 'Save calculation to Notes / Checklist' : 'Lagre utregning i Notater / Sjekkliste';
                 h3.innerHTML = `
                     <span class="flex items-center min-w-0">${titleContent}</span>
-                    <span class="flex items-center gap-1.5 shrink-0">
+                    <span class="flex items-center shrink-0">
                         <button type="button" onclick="lagreKortTilNotat(this, event)" class="card-note-btn text-[11px] font-mono font-bold px-2.5 py-1 rounded-xl bg-brand-500/15 hover:bg-brand-500 text-brand-600 dark:text-brand-400 hover:text-slate-950 border border-brand-500/30 transition-all shadow-sm flex items-center gap-1" title="${noteBtnTitle}">
                             <span>📝</span><span class="card-note-btn-text">${noteBtnLabel}</span>
                         </button>
-                        <span class="collapse-chevron text-xs font-mono px-2 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-400 hover:text-brand-500" title="Klapp sammen / åpne kort">−</span>
                     </span>`;
-                h3.addEventListener('click', (e) => {
-                    if (['INPUT', 'SELECT', 'BUTTON'].includes(e.target.tagName) || e.target.closest('button')) return;
-                    const card = h3.closest('.pers-input');
-                    const chev = h3.querySelector('.collapse-chevron');
-                    if (card) {
-                        card.classList.toggle('card-collapsed');
-                        if (chev) chev.innerText = card.classList.contains('card-collapsed') ? '+' : '−';
-                    }
-                });
             });
         }
 
@@ -2945,7 +2934,7 @@
                 if (card.closest('#dashboard')) return;
                 const heading = card.querySelector('h3');
                 const headingClone = heading?.cloneNode(true);
-                headingClone?.querySelectorAll('button, i, .collapse-chevron').forEach(element => element.remove());
+                headingClone?.querySelectorAll('button, i').forEach(element => element.remove());
                 const title = headingClone?.textContent.trim().replace(/\s+/g, ' ') || `Kalkulator ${index + 1}`;
                 const page = card.closest('section.tab-content');
                 if (!page) return;
@@ -3381,7 +3370,7 @@
             } catch (e) {}
 
             brukLayoutPreferanser();
-            initSammenleggbareKort();
+            initKortNotatknapper();
             byttSkattType();
             oppdaterEkstraSkattLabel();
             oppdaterAarOgMaaned();

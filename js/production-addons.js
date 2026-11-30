@@ -306,7 +306,7 @@
             }
         }
 
-        if (typeof initSammenleggbareKort === 'function') initSammenleggbareKort();
+        if (typeof initKortNotatknapper === 'function') initKortNotatknapper();
         if (typeof initIcons === 'function') initIcons();
         window.beregnChipThinning();
         beregn3DPrint();
@@ -566,9 +566,6 @@
                 }
 
                 if (cardEl) {
-                    cardEl.classList.remove('card-collapsed');
-                    const chev = cardEl.querySelector('.collapse-chevron');
-                    if (chev) chev.innerText = '−';
                     cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
                     cardEl.classList.add('card-search-highlight');
                     setTimeout(() => cardEl.classList.remove('card-search-highlight'), 2400);
