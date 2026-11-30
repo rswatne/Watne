@@ -1757,10 +1757,10 @@
             const hash = (window.location.hash || '').replace(/^#/, '');
             if (!hash) return false;
             const [mainTab, subTab] = hash.split('/');
-            const gyldigeMain = ['dashboard', 'salary', 'cnc', 'tools', 'ev', 'amounts', 'datetime', 'garden'];
+            const gyldigeMain = ['dashboard', 'salary', 'cnc', 'tools', 'ev', 'amounts', 'datetime', 'garden', 'finance'];
             if (gyldigeMain.includes(mainTab)) {
                 switchTab(mainTab, false);
-                if (mainTab === 'salary' && ['oversikt', 'vakter', 'innstillinger'].includes(subTab)) {
+                if (mainTab === 'salary' && ['oversikt', 'vakter', 'innstillinger', 'sammenlign'].includes(subTab)) {
                     switchSalaryTab(subTab, false);
                 }
                 if (mainTab === 'cnc' && ['milling', 'turning'].includes(subTab)) {
@@ -4330,7 +4330,7 @@
             hentWidgetKonfig();
             document.getElementById('widget-config-search')?.addEventListener('input', byggWidgetModalListe);
             const navigation = performance.getEntriesByType('navigation')[0];
-            lastInnAltState(navigation?.type !== 'reload');
+            lastInnAltState(navigation?.type !== 'reload' && !window.location.hash);
             lastInnNotaterOgSjekkliste();
             brukWidgetOppsett();
             aktiverHurtigKopiering();
