@@ -3330,9 +3330,10 @@
                     if (subEl) subEl.innerText = localStorage.getItem('siste_cnc_sub');
                 }
 
-                if (openDashboard) {
+                const hasUrlState = lesStateFraUrlHash();
+                if (!hasUrlState && openDashboard) {
                     switchTab('dashboard', false);
-                } else if (!lesStateFraUrlHash()) {
+                } else if (!hasUrlState) {
                     const activeTab = localStorage.getItem('active_tab');
                     if (activeTab) switchTab(activeTab, false);
                     const activeTools = localStorage.getItem('active_tools_tab');
