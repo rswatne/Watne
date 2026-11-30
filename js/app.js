@@ -203,6 +203,25 @@
             "DIN ARBEIDSBENK": "YOUR WORKBENCH",
             "Fortsett der du slapp": "Pick up where you left off",
             "Søk etter verktøy, dimensjon eller beregning": "Search tools, dimensions or calculations",
+            "Søk etter kalkulator (f.eks. maling, betong, dato, flis, H7, G76)": "Search calculators (e.g. paint, concrete, date, tile, H7, G76)",
+            "Hva betyr M10 × 1,5?": "What does M10 × 1.5 mean?",
+            "M10 er metrisk gjenge med ytre diameter 10 mm, og 1,5 er stigningen (avstanden mellom gjengetoppene) i mm. Hvis stigning ikke oppgis, er det normalt grovgjenge.": "M10 is a metric thread with an outside diameter of 10 mm, and 1.5 is the pitch (distance between thread crests) in mm. If pitch is not specified, it is normally a coarse thread.",
+            "Hva er forskjellen på grov- og finngjenge?": "What is the difference between coarse and fine threads?",
+            "Finngjenge har mindre stigning enn grovgjenge for samme diameter. Den gir bedre justering og noe høyere forspenning, men tåler mindre ved dårlig materiale.": "Fine threads have a smaller pitch than coarse threads of the same diameter. They offer finer adjustment and slightly more preload, but tolerate less damage in poor-quality material.",
+            "Hva betyr H7 og g6?": "What do H7 and g6 mean?",
+            "Bokstaven angir toleransens plassering og tallet toleransekvalitet. H7 brukes ofte for hull og g6 for aksler som skal gli i hullet.": "The letter indicates tolerance position and the number indicates tolerance grade. H7 is commonly used for holes and g6 for shafts that slide in a hole.",
+            "Hva er en kilowattime?": "What is a kilowatt-hour?",
+            "En kWh er energien som brukes når en enhet med effekt på 1 kW går i én time.": "A kWh is the energy used by a 1 kW device over one hour.",
+            "Hvorfor blir strømregningen høyere enn kalkulatoren viser?": "Why is the electricity bill higher than the calculator shows?",
+            "Nettleie, avgifter og påslag kommer i tillegg til strømprisen. Bruk en samlet pris per kWh for et realistisk anslag.": "Grid charges, taxes and surcharges are added to the energy price. Use an all-in price per kWh for a realistic estimate.",
+            "Er elbil billigere enn bensin eller diesel?": "Is an EV cheaper than petrol or diesel?",
+            "Det avhenger av strømpris, drivstoffpris, forbruk og om du lader hjemme. Verktøyet lar deg sammenligne med egne tall.": "It depends on electricity and fuel prices, consumption and whether you charge at home. The tool lets you compare using your own figures.",
+            "Hvor mye svinn bør jeg regne med?": "How much waste should I allow for?",
+            "Det avhenger av jobben. Fem til ti prosent er vanlig for enkle flater, og mer for diagonallegging og rom med mange hjørner.": "It depends on the job. Five to ten percent is typical for simple surfaces, and more for diagonal layouts or rooms with many corners.",
+            "Hva er dekkevne?": "What is coverage?",
+            "Dekkevne forteller hvor mange kvadratmeter en liter maling dekker i ett strøk på normalt underlag.": "Coverage indicates how many square metres one litre of paint covers in one coat on a normal surface.",
+            "Kan jeg skalere en oppskrift?": "Can I scale a recipe?",
+            "Ja. Legg inn opprinnelig og ønsket antall porsjoner, så regnes mengdene om.": "Yes. Enter the original and desired number of servings, and the quantities will be recalculated.",
             "Verkstedsportalen – gå til hovedsiden": "Workshop Portal – go to home",
             "Verkstedsportalen, forsiden": "Workshop Portal, home",
             "Hovedmeny": "Main menu",
@@ -1027,6 +1046,19 @@
             if (lblDesk) lblDesk.innerText = currentLang === 'en' ? 'NO / Norsk' : 'EN / English';
             if (lblMob) lblMob.innerText = currentLang === 'en' ? 'NO' : 'EN';
             document.documentElement.lang = currentLang === 'en' ? 'en' : 'no';
+
+            const title = document.querySelector('title');
+            if (title) title.textContent = currentLang === 'en'
+                ? 'Workshop Portal – calculators for the workshop and everyday life'
+                : 'Verkstedsportalen – kalkulatorer for verksted og hverdag';
+            document.querySelector('meta[name="description"]')?.setAttribute('content', currentLang === 'en'
+                ? 'Free tools for the workshop and everyday life: CNC calculators, tool tables, salary, power and EV, quantities and date/time.'
+                : 'Gratis verktøy for verksted og hverdag: CNC-kalkulator, verktøytabeller, lønnskalkulator, strøm og elbil, mengder og dato/tid.');
+            document.querySelector('meta[property="og:title"]')?.setAttribute('content', title?.text || '');
+            document.querySelector('meta[property="og:description"]')?.setAttribute('content', currentLang === 'en'
+                ? 'Free tools for the workshop and everyday life: CNC, tool tables, salary, power, quantities and date/time.'
+                : 'Gratis verktøy for verksted og hverdag: CNC, verktøytabeller, lønn, strøm, mengder og dato/tid.');
+            document.querySelector('meta[property="og:locale"]')?.setAttribute('content', currentLang === 'en' ? 'en_GB' : 'nb_NO');
         }
 
         function brukSprak() {

@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-    <url><loc>https://watne.app/</loc></url>
-    <url><loc>https://watne.app/cnc-kalkulator/</loc></url>
-    <url><loc>https://watne.app/verktoy-tabeller/</loc></url>
-    <url><loc>https://watne.app/lonnskalkulator/</loc></url>
-    <url><loc>https://watne.app/privatokonomi/</loc></url>
-    <url><loc>https://watne.app/strom-elbil/</loc></url>
-    <url><loc>https://watne.app/mengdekalkulator/</loc></url>
-    <url><loc>https://watne.app/dato-tid/</loc></url>
-    <url><loc>https://watne.app/hage-utendors/</loc></url>
-    <url><loc>https://watne.app/om/</loc></url>
-    <url><loc>https://watne.app/kontakt/</loc></url>
-    <url><loc>https://watne.app/personvern/</loc></url>
+    <url><loc>https://watne.app/</loc><lastmod>2026-11-30</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+    <url><loc>https://watne.app/cnc-kalkulator/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+    <url><loc>https://watne.app/verktoy-tabeller/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+    <url><loc>https://watne.app/lonnskalkulator/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+    <url><loc>https://watne.app/privatokonomi/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+    <url><loc>https://watne.app/strom-elbil/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+    <url><loc>https://watne.app/mengdekalkulator/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+    <url><loc>https://watne.app/dato-tid/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+    <url><loc>https://watne.app/hage-utendors/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+    <url><loc>https://watne.app/om/</loc><lastmod>2026-11-30</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
+    <url><loc>https://watne.app/kontakt/</loc><lastmod>2026-11-30</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
+    <url><loc>https://watne.app/personvern/</loc><lastmod>2026-11-30</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
 </urlset>
