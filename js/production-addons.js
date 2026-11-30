@@ -378,10 +378,34 @@
             });
         });
 
-        // Viktig: Muter den opprinnelige const-arrayen `verktoySokIndeks` direkte!
         if (typeof verktoySokIndeks !== 'undefined' && Array.isArray(verktoySokIndeks)) {
-            verktoySokIndeks.length = 0;
-            verktoySokIndeks.push(...dynamiskIndeks);
+            const normaliserTittel = tekst => String(tekst || '')
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/æ/g, 'ae')
+                .replace(/[ø]/g, 'o')
+                .replace(/[å]/g, 'a')
+                .replace(/[^a-z0-9%]+/g, ' ')
+                .trim();
+
+            dynamiskIndeks.forEach(item => {
+                const itemTitle = normaliserTittel(item.title);
+                const eksisterende = verktoySokIndeks.find(treff =>
+                    (item.card && treff.card === item.card) ||
+                    (treff.tab === item.tab &&
+                        (treff.sub || '') === (item.sub || '') &&
+                        normaliserTittel(treff.title) === itemTitle)
+                );
+                if (!eksisterende) {
+                    verktoySokIndeks.push(item);
+                    return;
+                }
+
+                eksisterende.keys = `${eksisterende.keys || ''} ${item.keys || ''}`.trim();
+                if (!eksisterende.titleEn && item.titleEn) eksisterende.titleEn = item.titleEn;
+                if (!eksisterende.card && item.card) eksisterende.card = item.card;
+            });
         }
 
         if (typeof currentLang !== 'undefined' && currentLang === 'en' && typeof oversettDomTekstNoder === 'function') {
@@ -557,6 +581,9 @@
             if (item.tab === 'cnc' && typeof switchCncTab === 'function' && item.sub) switchCncTab(item.sub);
             if (item.tab === 'ev' && typeof switchEvTab === 'function' && item.sub) switchEvTab(item.sub);
             if (item.tab === 'salary' && typeof switchSalaryTab === 'function' && item.sub) switchSalaryTab(item.sub);
+            if (item.mode === 'amount') document.querySelector(`[data-amount-mode="${item.value}"]`)?.click();
+            if (item.mode === 'datetime') document.querySelector(`[data-datetime-mode="${item.value}"]`)?.click();
+            if (item.mode === 'garden') document.querySelector(`[data-garden-mode="${item.value}"]`)?.click();
 
             setTimeout(() => {
                 let cardEl = item.card ? document.getElementById(item.card) : null;
