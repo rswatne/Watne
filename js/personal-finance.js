@@ -226,9 +226,7 @@
     }
 
     function monthlyPayment(principal, annualRate, months) {
-        const monthlyRate = annualRate / 1200;
-        if (monthlyRate === 0) return principal / months;
-        return principal * monthlyRate / (1 - Math.pow(1 + monthlyRate, -months));
+        return window.WatneCalculations.monthlyLoanPayment(principal, annualRate, months);
     }
 
     function simulateLoan(principal, annualRate, payment) {

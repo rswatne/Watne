@@ -6,6 +6,7 @@
     <title>Lønnskalkulator for vakter og overtid | Verkstedsportalen</title>
     <meta name="description" content="Beregn lønn med vakter, overtid, tillegg og timebank. Sammenlign også tallene med lønnsslippen din.">
     <link rel="canonical" href="https://watne.app/lonnskalkulator/">
+    <link rel="manifest" href="/manifest.json">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="nb_NO">
     <meta property="og:site_name" content="Verkstedsportalen">
@@ -19,14 +20,13 @@
 <meta name="twitter:image" content="https://watne.app/og-image.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Lønnskalkulator for vakter og overtid", "url": "https://watne.app/lonnskalkulator/", "description": "Beregn lønn med vakter, overtid, tillegg og timebank. Sammenlign også tallene med lønnsslippen din.", "inLanguage": "nb-NO", "isPartOf": {"@type": "WebSite", "name": "Verkstedsportalen", "url": "https://watne.app/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Verkstedsportalen", "item": "https://watne.app/"}, {"@type": "ListItem", "position": 2, "name": "Lønnskalkulator for vakter og overtid", "item": "https://watne.app/lonnskalkulator/"}]}]}</script>
     <script>if (localStorage.theme === 'dark') document.documentElement.classList.add('dark');</script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/fonts.css">
     <link rel="stylesheet" href="/seo.css?v=20261130-design">
+    <script defer src="/js/pwa.js?v=1"></script>
 </head>
 <body>
     <div class="seo-shell">
-        <header class="seo-header"><a class="seo-brand" href="/">Verkstedsportalen</a><a href="/">Alle verktøy</a></header>
+        <!-- @include:seo-header -->
         <main>
             <p class="seo-eyebrow">Gratis lønnsverktøy</p>
             <h1>Lønnskalkulator for vakter, overtid og timebank</h1>
@@ -71,7 +71,7 @@
 </section>
 <section><h2>Vanlige spørsmål</h2><h3>Er resultatet det samme som lønnsslippen min?</h3><p>Nei. Kalkulatoren gir et estimat basert på det du legger inn. Lønnsslippen fra arbeidsgiver er det som gjelder.</p><h3>Lagres lønnsopplysningene mine?</h3><p>Innstillingene lagres bare lokalt i nettleseren din. De sendes ikke til noen server. Les mer under personvern.</p><h3>Hvor finner jeg trekkprosenten min?</h3><p>Den står på skattekortet ditt, som du finner på skatteetaten.no eller i lønnsslippen.</p></section><section><h2>Flere verktøy</h2><p class="seo-related"><a href="/dato-tid/">Dato og tid</a><a href="/strom-elbil/">Strøm og elbil</a><a href="/cnc-kalkulator/">CNC-kalkulator</a></p></section>
 </main>
-        <footer class="seo-footer"><a href="/">Verkstedsportalen</a> · Gratis verktøy for verkstedet og hverdagen. <span class="seo-footer-links"><a href="/om/">Om</a> · <a href="/personvern/">Personvern</a> · <a href="/kontakt/">Kontakt</a></span></footer>
+        <!-- @include:seo-footer -->
     </div>
 </body>
 </html>

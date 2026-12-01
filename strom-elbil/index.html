@@ -6,6 +6,7 @@
     <title>Strøm- og elbilkalkulator | Verkstedsportalen</title>
     <meta name="description" content="Beregn strømforbruk, apparatkostnader, ladetid og drivstoffbesparelse for elbil. Gratis strøm- og elbilverktøy.">
     <link rel="canonical" href="https://watne.app/strom-elbil/">
+    <link rel="manifest" href="/manifest.json">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="nb_NO">
     <meta property="og:site_name" content="Verkstedsportalen">
@@ -19,14 +20,13 @@
 <meta name="twitter:image" content="https://watne.app/og-image.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Strøm- og elbilkalkulator", "url": "https://watne.app/strom-elbil/", "description": "Beregn strømforbruk, apparatkostnader, ladetid og drivstoffbesparelse for elbil. Gratis strøm- og elbilverktøy.", "inLanguage": "nb-NO", "isPartOf": {"@type": "WebSite", "name": "Verkstedsportalen", "url": "https://watne.app/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Verkstedsportalen", "item": "https://watne.app/"}, {"@type": "ListItem", "position": 2, "name": "Strøm- og elbilkalkulator", "item": "https://watne.app/strom-elbil/"}]}]}</script>
     <script>if (localStorage.theme === 'dark') document.documentElement.classList.add('dark');</script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/fonts.css">
     <link rel="stylesheet" href="/seo.css?v=20261130-design">
+    <script defer src="/js/pwa.js?v=1"></script>
 </head>
 <body>
     <div class="seo-shell">
-        <header class="seo-header"><a class="seo-brand" href="/">Verkstedsportalen</a><a href="/">Alle verktøy</a></header>
+        <!-- @include:seo-header -->
         <main>
             <p class="seo-eyebrow">Gratis energi- og bilverktøy</p>
             <h1>Strøm- og elbilkalkulator</h1>
@@ -83,7 +83,7 @@
 </section>
 <section><h2>Vanlige spørsmål</h2><h3>Hva er en kilowattime?</h3><p>En kWh er energien som brukes når en enhet med effekt på 1 kW går i én time.</p><h3>Hvorfor blir strømregningen høyere enn kalkulatoren viser?</h3><p>Nettleie, avgifter og påslag kommer i tillegg til strømprisen. Bruk en samlet pris per kWh for et realistisk anslag.</p><h3>Er elbil billigere enn bensin eller diesel?</h3><p>Det avhenger av strømpris, drivstoffpris, forbruk og om du lader hjemme. Verktøyet lar deg sammenligne med egne tall.</p></section><section><h2>Flere verktøy</h2><p class="seo-related"><a href="/mengdekalkulator/">Mengdekalkulator</a><a href="/lonnskalkulator/">Lønnskalkulator</a><a href="/dato-tid/">Dato og tid</a></p></section>
 </main>
-        <footer class="seo-footer"><a href="/">Verkstedsportalen</a> · Gratis verktøy for verkstedet og hverdagen. <span class="seo-footer-links"><a href="/om/">Om</a> · <a href="/personvern/">Personvern</a> · <a href="/kontakt/">Kontakt</a></span></footer>
+        <!-- @include:seo-footer -->
     </div>
     <script defer src="/js/seo-calculators.js"></script>
 </body>

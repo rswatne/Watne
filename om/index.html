@@ -6,6 +6,7 @@
     <title>Om Verkstedsportalen | Verkstedsportalen</title>
     <meta name="description" content="Om Verkstedsportalen og hvem som står bak de gratis verktøyene for verksted og hverdag.">
     <link rel="canonical" href="https://watne.app/om/">
+    <link rel="manifest" href="/manifest.json">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="nb_NO">
     <meta property="og:site_name" content="Verkstedsportalen">
@@ -14,14 +15,13 @@
     <meta property="og:url" content="https://watne.app/om/">
     <meta property="og:image" content="https://watne.app/og-image.png">
     <script>if (localStorage.theme === 'dark') document.documentElement.classList.add('dark');</script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/fonts.css">
     <link rel="stylesheet" href="/seo.css?v=20261130-design">
+    <script defer src="/js/pwa.js?v=1"></script>
 </head>
 <body>
     <div class="seo-shell">
-        <header class="seo-header"><a class="seo-brand" href="/">Verkstedsportalen</a><a href="/">Alle verktøy</a></header>
+        <!-- @include:seo-header -->
         <main>
             <h1>Om Verkstedsportalen</h1>
 
@@ -56,7 +56,7 @@
 </section>
 
         </main>
-        <footer class="seo-footer"><a href="/">Verkstedsportalen</a> · Gratis verktøy for verkstedet og hverdagen. <span class="seo-footer-links"><a href="/om/">Om</a> · <a href="/personvern/">Personvern</a> · <a href="/kontakt/">Kontakt</a></span></footer>
+        <!-- @include:seo-footer -->
     </div>
 </body>
 </html>

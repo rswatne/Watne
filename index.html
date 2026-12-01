@@ -13,6 +13,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Verksted">
     <meta name="application-name" content="Verkstedsportalen">
+    <link id="pwa-manifest" rel="manifest" href="/manifest.json">
     <meta name="description" content="Gratis verktøy for verksted og hverdag: CNC-kalkulator, verkstedverktøy, lønnskalkulator, strøm og elbil, mengder og dato/tid.">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="nb_NO">
@@ -30,18 +31,18 @@
     <!-- App Icons (SVG Data URI for alle plattformer) -->
     <link id="favicon-link" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='115' fill='%23000'/%3E%3Crect x='20' y='20' width='472' height='472' rx='96' fill='none' stroke='%23fff' stroke-opacity='0.14' stroke-width='4'/%3E%3Cpolygon points='256,106 386,181 386,331 256,406 126,331 126,181' fill='none' stroke='%23f5f5f7' stroke-width='20' stroke-linejoin='round'/%3E%3Ccircle cx='256' cy='256' r='54' fill='none' stroke='%23f5f5f7' stroke-width='20'/%3E%3C/svg%3E">
     <link id="apple-touch-icon-link" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%23000'/%3E%3Cpolygon points='256,106 386,181 386,331 256,406 126,331 126,181' fill='none' stroke='%23f5f5f7' stroke-width='20' stroke-linejoin='round'/%3E%3Ccircle cx='256' cy='256' r='54' fill='none' stroke='%23f5f5f7' stroke-width='20'/%3E%3C/svg%3E">
-    <link id="pwa-manifest" rel="manifest" href="">
            
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="/fonts.css" rel="stylesheet">
     
     <!-- Lucide Icons -->
-    <script defer src="https://unpkg.com/lucide@1.61.0/dist/umd/lucide.min.js"></script>
+    <script defer src="/assets/lucide.min.js"></script>
 
     <link href="./style.css?v=20261104-garden" rel="stylesheet">
     <link href="./beta-all.css?v=6" rel="stylesheet">
+    <script defer src="./js/pdfjs-loader.js?v=1"></script>
+    <script defer src="./js/calculation-core.js?v=2"></script>
+    <script defer src="./js/pwa-install.js?v=1"></script>
+    <script defer src="./js/pwa.js?v=1"></script>
 
     <style>html.layout-pending main { visibility: hidden; }</style>
     <script>
@@ -67,13 +68,13 @@
     <div id="toast-container" class="fixed top-20 md:top-6 right-4 z-[100] flex flex-col gap-2 pointer-events-none"></div>
 
     <!-- Custom Confirm Modal -->
-    <div id="confirm-modal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+    <div id="confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-modal-title" aria-describedby="confirm-modal-description" tabindex="-1" class="fixed inset-0 z-[90] hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-3xl max-w-md w-full p-6 shadow-2xl animate-fadeIn">
             <div class="w-12 h-12 rounded-2xl bg-rose-100 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400 flex items-center justify-center mb-4">
                 <i data-lucide="alert-triangle" class="w-6 h-6"></i>
             </div>
-            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-2">Nullstill lønnskalkulator?</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">Er du sikker på at du vil slette alle registrerte vakter og tilbakestille lønnsinnstillingene?</p>
+            <h3 id="confirm-modal-title" class="text-lg font-extrabold text-slate-900 dark:text-white mb-2">Nullstill lønnskalkulator?</h3>
+            <p id="confirm-modal-description" class="text-sm text-slate-600 dark:text-slate-400 mb-6">Er du sikker på at du vil slette alle registrerte vakter og tilbakestille lønnsinnstillingene?</p>
             <div class="flex gap-3">
                 <button onclick="lukkConfirmModal()" class="flex-1 py-3 px-4 rounded-xl font-bold text-sm bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Avbryt</button>
                 <button id="confirm-modal-yes" class="flex-1 py-3 px-4 rounded-xl font-bold text-sm bg-rose-600 hover:bg-rose-700 text-white transition-colors shadow-lg shadow-rose-600/30">Ja, nullstill</button>
@@ -82,7 +83,7 @@
     </div>
 
     <!-- PWA Install Guide Modal -->
-    <div id="pwa-modal" class="fixed inset-0 z-[95] hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
+    <div id="pwa-modal" role="dialog" aria-modal="true" aria-labelledby="pwa-modal-title" tabindex="-1" class="fixed inset-0 z-[95] hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-3xl max-w-md w-full p-6 shadow-2xl animate-fadeIn">
             <div class="flex items-center justify-between mb-4">
                 <div class="flex items-center gap-3">
@@ -90,11 +91,11 @@
                         <i data-lucide="smartphone" class="w-6 h-6 stroke-[2.2]"></i>
                     </div>
                     <div>
-                        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white leading-tight">Installer Verkstedsportalen</h3>
+                        <h3 id="pwa-modal-title" class="text-lg font-extrabold text-slate-900 dark:text-white leading-tight">Installer Verkstedsportalen</h3>
                         <p class="text-xs font-mono text-brand-600 dark:text-brand-400">Få appen på hjemskjermen</p>
                     </div>
                 </div>
-                <button onclick="lukkPwaModal()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white">✕</button>
+                <button onclick="lukkPwaModal()" aria-label="Lukk installasjonsvindu" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white">✕</button>
             </div>
 
             <!-- Alltid synlig direkteteknapp for PC / Mac og Android APK -->
@@ -238,7 +239,7 @@
     </aside>
 
     <!-- WIDGET CUSTOMIZER MODAL -->
-    <div id="widget-modal" class="fixed inset-0 z-[95] hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
+    <div id="widget-modal" role="dialog" aria-modal="true" aria-labelledby="widget-modal-title" tabindex="-1" class="fixed inset-0 z-[95] hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-3xl max-w-lg w-full p-6 shadow-2xl animate-fadeIn flex flex-col max-h-[85vh]">
             <div class="flex items-center justify-between mb-4">
                 <div class="flex items-center gap-3">
@@ -246,11 +247,11 @@
                         <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
                     </div>
                     <div>
-                        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white leading-tight">Tilpass Oversikt & Layout</h3>
+                        <h3 id="widget-modal-title" class="text-lg font-extrabold text-slate-900 dark:text-white leading-tight">Tilpass Oversikt & Layout</h3>
                         <p class="text-xs text-slate-500 dark:text-slate-400">Velg live-kort fra kalkulatorene og tilpass rekkefølge og visning</p>
                     </div>
                 </div>
-                <button onclick="lukkWidgetModal()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white">✕</button>
+                <button onclick="lukkWidgetModal()" aria-label="Lukk tilpasning av oversikten" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white">✕</button>
             </div>
 
             <div class="p-3.5 mb-4 rounded-2xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70">
@@ -272,12 +273,12 @@
     </div>
 
     <!-- GLOBALT HURTIGSØK MODAL (Ctrl + K) -->
-    <div id="search-modal" class="fixed inset-0 z-[98] hidden items-start justify-center bg-slate-950/75 backdrop-blur-sm p-4 pt-16 sm:pt-24" onclick="if(event.target===this) lukkSokModal()">
+    <div id="search-modal" role="dialog" aria-modal="true" aria-label="Søk etter verktøy og manualer" tabindex="-1" class="fixed inset-0 z-[98] hidden items-start justify-center bg-slate-950/75 backdrop-blur-sm p-4 pt-16 sm:pt-24" onclick="if(event.target===this) lukkSokModal()">
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-3xl max-w-xl w-full max-h-[85vh] overflow-y-auto p-5 shadow-2xl animate-fadeIn">
             <div class="relative mb-4">
                 <i data-lucide="search" class="w-5 h-5 text-brand-500 absolute left-4 top-1/2 -translate-y-1/2"></i>
-                <input type="text" id="global-search-input" placeholder="Søk etter verktøy (f.eks. kilespor, H7, G76, konus, brix, moment, formann)..." oninput="oppdaterSokResultater()" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-2xl pl-12 pr-10 py-3.5 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500">
-                <button onclick="lukkSokModal()" class="absolute right-3 top-1/2 -translate-y-1/2 px-2 py-1 text-xs rounded-lg bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-mono">ESC</button>
+                <input type="text" id="global-search-input" aria-label="Søk etter verktøy og manualer" placeholder="Søk etter verktøy (f.eks. kilespor, H7, G76, konus, brix, moment, formann)..." oninput="oppdaterSokResultater()" class="w-full bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-2xl pl-12 pr-10 py-3.5 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+                <button onclick="lukkSokModal()" aria-label="Lukk søkevinduet" class="absolute right-3 top-1/2 -translate-y-1/2 px-2 py-1 text-xs rounded-lg bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-mono">ESC</button>
             </div>
             <div id="global-search-results" class="max-h-64 overflow-y-auto space-y-1.5 pr-1"></div>
             <section class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800" aria-labelledby="manual-search-title">
@@ -300,7 +301,7 @@
 
     <!-- GLOBAL UTGLIDENDE NOTAT- OG SJEKKLISTESKUFF (Alt + N) -->
     <div id="notes-drawer-backdrop" onclick="lukkNotatSkuff()" class="fixed inset-0 z-[96] hidden bg-slate-950/60 backdrop-blur-sm transition-opacity"></div>
-    <aside id="notes-drawer" class="fixed top-0 right-0 bottom-0 z-[97] w-full max-w-md bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
+    <aside id="notes-drawer" role="dialog" aria-modal="true" aria-label="Verkstednotat og sjekkliste" aria-hidden="true" inert class="fixed top-0 right-0 bottom-0 z-[97] w-full max-w-md bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
         <!-- Header -->
         <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50/70 dark:bg-slate-900/60">
             <div class="flex items-center gap-3">
@@ -312,7 +313,7 @@
                     <p class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Lagres automatisk · Snarvei: Alt + N</p>
                 </div>
             </div>
-            <button onclick="lukkNotatSkuff()" class="p-2 rounded-xl bg-slate-200/70 dark:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors">✕</button>
+            <button onclick="lukkNotatSkuff()" aria-label="Lukk notatpanelet" class="p-2 rounded-xl bg-slate-200/70 dark:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors">✕</button>
         </div>
 
         <!-- Modusvelger (Valg av funksjon) -->
@@ -333,7 +334,7 @@
         <!-- Funksjon 1: Sjekkliste (To-Do) -->
         <div id="notes-panel-todo" class="flex-1 flex flex-col overflow-hidden p-5">
             <form onsubmit="leggTilSjekklistePunkt(event)" class="flex gap-2 mb-4">
-                <input type="text" id="notes-todo-input" placeholder="Ny oppgave (f.eks. Bytt skjær T04, Mål Ø40 H7)..." class="glass-input glass-input-brand !py-2.5 text-xs flex-1">
+                <input type="text" id="notes-todo-input" aria-label="Ny sjekklisteoppgave" placeholder="Ny oppgave (f.eks. Bytt skjær T04, Mål Ø40 H7)..." class="glass-input glass-input-brand !py-2.5 text-xs flex-1">
                 <button type="submit" class="px-4 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-400 text-slate-950 font-extrabold text-xs shrink-0 shadow-md shadow-brand-500/20 transition-all">+ Legg til</button>
             </form>
 
@@ -358,7 +359,7 @@
                 <span class="text-xs font-bold text-slate-500 dark:text-slate-400">Maskinlogg / Z-nullpunkt / Skiftbeskjed</span>
                 <span id="notes-char-count" class="text-[11px] font-mono text-slate-400">0 tegn</span>
             </div>
-            <textarea id="notes-text-area" oninput="oppdaterFritekstNotat(this.value)" placeholder="Skriv inn mål, verktøylengder, G54 Z-nullpunkt, ordrenummer eller beskjed til neste skift..." class="flex-1 w-full bg-slate-50 dark:bg-slate-950/70 border border-slate-300 dark:border-slate-700 rounded-2xl p-4 text-sm font-mono text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500 resize-none leading-relaxed shadow-inner"></textarea>
+            <textarea id="notes-text-area" aria-label="Verkstednotat" oninput="oppdaterFritekstNotat(this.value)" placeholder="Skriv inn mål, verktøylengder, G54 Z-nullpunkt, ordrenummer eller beskjed til neste skift..." class="flex-1 w-full bg-slate-50 dark:bg-slate-950/70 border border-slate-300 dark:border-slate-700 rounded-2xl p-4 text-sm font-mono text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500 resize-none leading-relaxed shadow-inner"></textarea>
             
             <div class="pt-4 mt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
                 <button type="button" onclick="settInnTidsstempelNotat()" class="py-2 px-3 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors">🕒 + Tidspunkt</button>
@@ -382,21 +383,21 @@
             </div>
         </button>
         <div class="flex items-center gap-1">
-            <button onclick="apneNotatSkuff()" class="relative p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300" title="Notater & Sjekkliste">
+            <button onclick="apneNotatSkuff()" class="relative p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300" title="Notater & Sjekkliste" aria-label="Åpne notater og sjekkliste">
                 <i data-lucide="clipboard-list" class="w-4 h-4 text-brand-500"></i>
                 <span id="notes-badge-mobile" class="hidden absolute -top-1 -right-1 w-4 h-4 rounded-full bg-brand-500 text-slate-950 text-[9px] font-mono font-extrabold items-center justify-center">0</span>
             </button>
-            <button onclick="apneSokModal()" class="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300" title="Søk">
+            <button onclick="apneSokModal()" class="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300" title="Søk" aria-label="Søk">
                 <i data-lucide="search" class="w-4 h-4 text-brand-500"></i>
             </button>
             <button onclick="toggleLanguage()" id="lang-btn-mobile" class="px-2 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-mono font-extrabold text-xs" title="Bytt språk">
                 <span id="lang-label-mobile">EN</span>
             </button>
-            <button id="pwa-install-btn-mobile" onclick="apnePwaModal()" class="flex items-center gap-1 px-2 py-1.5 rounded-xl bg-brand-500 text-slate-950 font-extrabold text-xs shadow-sm">
+            <button id="pwa-install-btn-mobile" onclick="apnePwaModal()" aria-label="Installer Verkstedsportalen" class="flex items-center gap-1 px-2 py-1.5 rounded-xl bg-brand-500 text-slate-950 font-extrabold text-xs shadow-sm">
                 <i data-lucide="download" class="w-3.5 h-3.5 stroke-[2.5]"></i>
                 <span>App</span>
             </button>
-            <button onclick="toggleTheme()" class="text-slate-600 dark:text-slate-300 focus:outline-none p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shrink-0">
+            <button onclick="toggleTheme()" aria-label="Bytt fargetema" class="text-slate-600 dark:text-slate-300 focus:outline-none p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shrink-0">
                 <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-brand-400"></i>
                 <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-indigo-500"></i>
             </button>
@@ -687,7 +688,7 @@
                         <div id="salary-slip-result" class="mt-6" aria-live="polite"></div>
                     </div>
 
-                    <p class="text-xs leading-relaxed text-slate-500 dark:text-slate-400 px-1">Sammenligningen er en veiledende kontroll, ikke en kontroll av om lønnsslippen er korrekt. Kalkulatoren og lønnsslippen kan bruke ulike forutsetninger, satser og perioder. PDF-leseren lastes ved behov fra cdnjs, men selve PDF-filen behandles lokalt i nettleseren.</p>
+                    <p class="text-xs leading-relaxed text-slate-500 dark:text-slate-400 px-1">Sammenligningen er en veiledende kontroll, ikke en kontroll av om lønnsslippen er korrekt. Kalkulatoren og lønnsslippen kan bruke ulike forutsetninger, satser og perioder. PDF-leseren lastes fra lokale filer ved behov, og PDF-filen behandles i nettleseren uten å sendes til en server.</p>
                 </div>
             </div>
 
@@ -700,11 +701,11 @@
                             </h3>
                             <div class="grid grid-cols-1 sm:grid-cols-5 gap-3 mb-4">
                                 <div class="sm:col-span-2">
-                                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">År</label>
+                                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5" for="year">År</label>
                                     <select id="year" class="glass-input glass-input-brand" onchange="oppdaterAarOgMaaned()"></select>
                                 </div>
                                 <div class="sm:col-span-3">
-                                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Måned</label>
+                                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5" for="month">Måned</label>
                                     <select id="month" class="glass-input glass-input-brand text-xs px-2" onchange="oppdaterAarOgMaaned()"></select>
                                 </div>
                             </div>
@@ -831,21 +832,21 @@
 
                         <form onsubmit="leggTilVakt(event);" class="space-y-5">
                             <div>
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Dato for vakt</label>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="vakt-dato">Dato for vakt</label>
                                 <input id="vakt-dato" type="date" class="glass-input glass-input-brand" onchange="sjekkDatoUkedag()">
                             </div>
                             <div class="grid grid-cols-2 gap-4">
                                 <div>
-                                    <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Timer</label>
+                                    <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="vakt-timer">Timer</label>
                                     <input id="vakt-timer" type="number" min="0" value="0" class="glass-input glass-input-brand">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Minutter</label>
+                                    <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="vakt-minutter">Minutter</label>
                                     <input id="vakt-minutter" type="number" min="0" max="59" value="0" class="glass-input glass-input-brand">
                                 </div>
                             </div>
                             <div>
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Type tillegg</label>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="tillegg-type">Type tillegg</label>
                                 <select id="tillegg-type" class="glass-input glass-input-brand">
                                     <option value="hverdag50">Hverdag 50% (T.lønn x 1.5)</option>
                                     <option value="hverdag100">Hverdag 100% (T.lønn x 2.0)</option>
@@ -907,22 +908,22 @@
                         
                         <div class="grid grid-cols-2 gap-5 mb-4">
                             <div>
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Timelønn (Kr)</label>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="timelonn">Timelønn (Kr)</label>
                                 <input id="timelonn" type="number" step="0.1" value="324" class="glass-input glass-input-brand" oninput="beregnAlt(); lagreInnstillinger();">
                             </div>
                             <div>
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Timer pr. dag</label>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="timer-dag">Timer pr. dag</label>
                                 <input id="timer-dag" type="number" step="0.1" value="7.5" class="glass-input glass-input-brand" oninput="beregnAlt(); lagreInnstillinger();">
                             </div>
                         </div>
 
                         <div class="grid grid-cols-2 gap-5 mb-6">
                             <div>
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Trekk i dager (ferie/perm)</label>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="feriedager">Trekk i dager (ferie/perm)</label>
                                 <input id="feriedager" type="number" min="0" max="31" value="0" class="glass-input glass-input-brand" oninput="beregnAlt(); lagreInnstillinger();">
                             </div>
                             <div>
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Overstyr arb.dager (valgfritt)</label>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="overstyr-dager">Overstyr arb.dager (valgfritt)</label>
                                 <input id="overstyr-dager" type="number" step="0.5" placeholder="Auto (man-fre)" class="glass-input glass-input-brand" oninput="oppdaterAarOgMaaned()">
                             </div>
                         </div>
@@ -933,11 +934,11 @@
                             </h4>
                             <div class="grid grid-cols-2 gap-4">
                                 <div>
-                                    <label class="block text-xs font-semibold text-slate-500 mb-1.5">Trekk i % av brutto</label>
+                                    <label class="block text-xs font-semibold text-slate-500 mb-1.5" for="fagforening-prosent">Trekk i % av brutto</label>
                                     <input id="fagforening-prosent" type="number" step="0.05" value="1.5" class="glass-input glass-input-brand" oninput="beregnAlt(); lagreInnstillinger();">
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-semibold text-slate-500 mb-1.5">Eller skriv kr trukket (regner om)</label>
+                                    <label class="block text-xs font-semibold text-slate-500 mb-1.5" for="fagforening-kroner-input">Eller skriv kr trukket (regner om)</label>
                                     <input id="fagforening-kroner-input" type="number" step="1" placeholder="f.eks. 850" class="glass-input glass-input-brand" oninput="regnUtProsentFraKroner()">
                                 </div>
                             </div>
@@ -951,7 +952,7 @@
                             </h3>
 
                             <div class="mb-5">
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Skattemetode</label>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="skatt-type">Skattemetode</label>
                                 <select id="skatt-type" class="glass-input glass-input-brand" onchange="byttSkattType(); beregnAlt(); lagreInnstillinger();">
                                     <option value="tabell">Tabelltrekk på fastlønn + % på overtid</option>
                                     <option value="tabell_alt">Kun Tabelltrekk på alt</option>
@@ -968,7 +969,7 @@
                             </label>
 
                             <div id="skattetabell-boks" class="mb-5">
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Skattetabell (8000 / 7100-serien)</label>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="skatte-tabellnummer">Skattetabell (8000 / 7100-serien)</label>
                                 <select id="skatte-tabellnummer" class="glass-input glass-input-brand" onchange="beregnAlt(); lagreInnstillinger();">
                                     <optgroup label="Nye tabeller (8000-serien)">
                                         <option value="8000">Tabell 8000 (Standard uten ekstra fradrag)</option>
@@ -996,12 +997,12 @@
                             </div>
 
                             <div id="overtid-skatt-boks" class="mb-5">
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Skatteprosent på overtid (%)</label>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="skatt-overtid">Skatteprosent på overtid (%)</label>
                                 <input id="skatt-overtid" type="number" step="0.5" value="35" class="glass-input glass-input-brand" oninput="beregnAlt(); lagreInnstillinger();">
                             </div>
 
                             <div id="skatteprosent-boks" class="mb-5" style="display: none;">
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Fast skatteprosent på alt (%)</label>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="skatt">Fast skatteprosent på alt (%)</label>
                                 <input id="skatt" type="number" step="0.5" value="30" class="glass-input glass-input-brand" oninput="beregnAlt(); lagreInnstillinger();">
                             </div>
 
@@ -1126,17 +1127,17 @@
                         <p class="text-sm text-slate-500 dark:text-slate-400 mb-6 border-b border-slate-200 dark:border-slate-800 pb-4 font-medium">Regn om bordmating til effektiv sentermating.</p>
                         <div class="grid grid-cols-2 gap-5 mb-6">
                             <div class="col-span-2">
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Bearbeidingstype</label>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="gf-mode">Bearbeidingstype</label>
                                 <select id="gf-mode" onchange="beregnSirkulaerMating()" class="glass-input glass-input-blue">
                                     <option value="internal" selected>Innvendig fresing (Hull / Lomme)</option>
                                     <option value="external">Utvendig fresing (Aksling / Tapp)</option>
                                 </select>
                             </div>
-                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Vc (m/min)</label><input type="number" id="gf-vc" value="350" oninput="beregnSirkulaerMating()" class="glass-input glass-input-blue"></div>
-                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">fz (mm)</label><input type="number" step="0.01" id="gf-fz" value="0.18" oninput="beregnSirkulaerMating()" class="glass-input glass-input-blue"></div>
-                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Skjær (z)</label><input type="number" id="gf-z" value="6" oninput="beregnSirkulaerMating()" class="glass-input glass-input-blue"></div>
-                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Dia Fres</label><input type="number" id="gf-dfres" value="84" oninput="beregnSirkulaerMating()" class="glass-input glass-input-blue"></div>
-                            <div class="col-span-2"><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Dia Hull / Aksling</label><input type="number" id="gf-dhull" value="410" oninput="beregnSirkulaerMating()" class="glass-input glass-input-blue"></div>
+                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="gf-vc">Vc (m/min)</label><input type="number" id="gf-vc" value="350" oninput="beregnSirkulaerMating()" class="glass-input glass-input-blue"></div>
+                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="gf-fz">fz (mm)</label><input type="number" step="0.01" id="gf-fz" value="0.18" oninput="beregnSirkulaerMating()" class="glass-input glass-input-blue"></div>
+                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="gf-z">Skjær (z)</label><input type="number" id="gf-z" value="6" oninput="beregnSirkulaerMating()" class="glass-input glass-input-blue"></div>
+                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="gf-dfres">Dia Fres</label><input type="number" id="gf-dfres" value="84" oninput="beregnSirkulaerMating()" class="glass-input glass-input-blue"></div>
+                            <div class="col-span-2"><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="gf-dhull">Dia Hull / Aksling</label><input type="number" id="gf-dhull" value="410" oninput="beregnSirkulaerMating()" class="glass-input glass-input-blue"></div>
                         </div>
                         <div class="bg-blue-50/80 dark:bg-blue-900/30 p-5 rounded-2xl border-l-4 border-blue-500 space-y-3 font-medium shadow-inner">
                             <div class="flex justify-between items-center"><span class="text-slate-700 dark:text-slate-300">Spindel (n):</span><span class="font-mono text-lg font-bold text-blue-700 dark:text-blue-400" id="gf-res-rpm">0 RPM</span></div>
@@ -1151,25 +1152,25 @@
                             <div class="bg-slate-50 dark:bg-slate-800/50 p-5 rounded-2xl border border-slate-200 dark:border-slate-700/50">
                                 <h4 class="text-sm font-bold text-slate-800 dark:text-slate-200 mb-3">1. Finne Vc ut fra RPM</h4>
                                 <div class="flex space-x-4 mb-3">
-                                    <div class="w-1/2"><label class="block text-xs font-semibold text-slate-500 mb-1">Dia</label><input type="number" id="fvc-d" value="44" oninput="beregnFinnVc()" class="glass-input glass-input-blue !py-2 !px-3"></div>
-                                    <div class="w-1/2"><label class="block text-xs font-semibold text-slate-500 mb-1">RPM</label><input type="number" id="fvc-rpm" value="2533" oninput="beregnFinnVc()" class="glass-input glass-input-blue !py-2 !px-3"></div>
+                                    <div class="w-1/2"><label class="block text-xs font-semibold text-slate-500 mb-1" for="fvc-d">Dia</label><input type="number" id="fvc-d" value="44" oninput="beregnFinnVc()" class="glass-input glass-input-blue !py-2 !px-3"></div>
+                                    <div class="w-1/2"><label class="block text-xs font-semibold text-slate-500 mb-1" for="fvc-rpm">RPM</label><input type="number" id="fvc-rpm" value="2533" oninput="beregnFinnVc()" class="glass-input glass-input-blue !py-2 !px-3"></div>
                                 </div>
                                 <div class="flex justify-between items-center text-sm font-bold pt-2"><span class="text-slate-700 dark:text-slate-300">Vc:</span><span id="res-fvc" class="text-blue-600 dark:text-blue-400 font-mono text-base">0 m/min</span></div>
                             </div>
                             <div class="bg-slate-50 dark:bg-slate-800/50 p-5 rounded-2xl border border-slate-200 dark:border-slate-700/50">
                                 <h4 class="text-sm font-bold text-slate-800 dark:text-slate-200 mb-3">2. Finne RPM ut fra Vc</h4>
                                 <div class="flex space-x-4 mb-3">
-                                    <div class="w-1/2"><label class="block text-xs font-semibold text-slate-500 mb-1">Dia</label><input type="number" id="frpm-d" value="27.7" oninput="beregnFinnRpm()" class="glass-input glass-input-blue !py-2 !px-3"></div>
-                                    <div class="w-1/2"><label class="block text-xs font-semibold text-slate-500 mb-1">Vc</label><input type="number" id="frpm-vc" value="350" oninput="beregnFinnRpm()" class="glass-input glass-input-blue !py-2 !px-3"></div>
+                                    <div class="w-1/2"><label class="block text-xs font-semibold text-slate-500 mb-1" for="frpm-d">Dia</label><input type="number" id="frpm-d" value="27.7" oninput="beregnFinnRpm()" class="glass-input glass-input-blue !py-2 !px-3"></div>
+                                    <div class="w-1/2"><label class="block text-xs font-semibold text-slate-500 mb-1" for="frpm-vc">Vc</label><input type="number" id="frpm-vc" value="350" oninput="beregnFinnRpm()" class="glass-input glass-input-blue !py-2 !px-3"></div>
                                 </div>
                                 <div class="flex justify-between items-center text-sm font-bold pt-2"><span class="text-slate-700 dark:text-slate-300">RPM:</span><span id="res-frpm" class="text-blue-600 dark:text-blue-400 font-mono text-base">0 RPM</span></div>
                             </div>
                             <div class="bg-slate-50 dark:bg-slate-800/50 p-5 rounded-2xl border border-slate-200 dark:border-slate-700/50">
                                 <h4 class="text-sm font-bold text-slate-800 dark:text-slate-200 mb-3">3. Bordmating (Vf) ut fra fz</h4>
                                 <div class="flex space-x-3 mb-3">
-                                    <div class="w-1/3"><label class="block text-xs font-semibold text-slate-500 mb-1">Skjær (z)</label><input type="number" id="fmm-z" value="6" oninput="beregnFinnMmMin()" class="glass-input glass-input-blue !py-2 !px-2 text-center"></div>
-                                    <div class="w-1/3"><label class="block text-xs font-semibold text-slate-500 mb-1">RPM</label><input type="number" id="fmm-rpm" value="4024" oninput="beregnFinnMmMin()" class="glass-input glass-input-blue !py-2 !px-2 text-center"></div>
-                                    <div class="w-1/3"><label class="block text-xs font-semibold text-slate-500 mb-1">fz</label><input type="number" step="0.01" id="fmm-fz" value="0.05" oninput="beregnFinnMmMin()" class="glass-input glass-input-blue !py-2 !px-2 text-center"></div>
+                                    <div class="w-1/3"><label class="block text-xs font-semibold text-slate-500 mb-1" for="fmm-z">Skjær (z)</label><input type="number" id="fmm-z" value="6" oninput="beregnFinnMmMin()" class="glass-input glass-input-blue !py-2 !px-2 text-center"></div>
+                                    <div class="w-1/3"><label class="block text-xs font-semibold text-slate-500 mb-1" for="fmm-rpm">RPM</label><input type="number" id="fmm-rpm" value="4024" oninput="beregnFinnMmMin()" class="glass-input glass-input-blue !py-2 !px-2 text-center"></div>
+                                    <div class="w-1/3"><label class="block text-xs font-semibold text-slate-500 mb-1" for="fmm-fz">fz</label><input type="number" step="0.01" id="fmm-fz" value="0.05" oninput="beregnFinnMmMin()" class="glass-input glass-input-blue !py-2 !px-2 text-center"></div>
                                 </div>
                                 <div class="flex justify-between items-center text-sm font-bold pt-3 border-t border-slate-200 dark:border-slate-700 mt-2"><span class="text-blue-800 dark:text-blue-300 text-base">Vf (Mating):</span><span id="res-fmm" class="text-blue-600 dark:text-blue-400 font-mono text-xl">0 mm/min</span></div>
                             </div>
@@ -1214,9 +1215,9 @@
                         <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2 flex items-center"><i data-lucide="arrow-down-to-line" class="w-6 h-6 mr-3 text-blue-500"></i> Borespiss-kompensasjon</h3>
                         <p class="text-sm text-slate-500 dark:text-slate-400 mb-6 border-b border-slate-200 dark:border-slate-800 pb-4 font-medium">Finn total Z-dybde inkludert borespiss for full sylindrisk dybde.</p>
                         <div class="grid grid-cols-3 gap-4 mb-6">
-                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Bor Ø (mm)</label><input type="number" step="0.1" id="drill-dia" value="10" oninput="beregnBoredybde()" class="glass-input glass-input-blue"></div>
+                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="drill-dia">Bor Ø (mm)</label><input type="number" step="0.1" id="drill-dia" value="10" oninput="beregnBoredybde()" class="glass-input glass-input-blue"></div>
                             <div>
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Spissvinkel</label>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="drill-angle">Spissvinkel</label>
                                 <select id="drill-angle" onchange="beregnBoredybde()" class="glass-input glass-input-blue">
                                     <option value="118">118° (HSS)</option>
                                     <option value="140" selected>140° (HM)</option>
@@ -1224,7 +1225,7 @@
                                     <option value="90">90° (NC)</option>
                                 </select>
                             </div>
-                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Ønsket dybde</label><input type="number" step="0.5" id="drill-depth" value="30" oninput="beregnBoredybde()" class="glass-input glass-input-blue"></div>
+                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="drill-depth">Ønsket dybde</label><input type="number" step="0.5" id="drill-depth" value="30" oninput="beregnBoredybde()" class="glass-input glass-input-blue"></div>
                         </div>
                         <div class="bg-blue-50/80 dark:bg-blue-900/30 p-5 rounded-2xl border-l-4 border-blue-500 space-y-2.5 font-medium shadow-inner">
                             <div class="flex justify-between items-center"><span class="text-blue-800 dark:text-blue-300 font-bold text-sm">Spisshøyde (h):</span><span class="font-mono text-lg font-bold text-blue-700 dark:text-blue-400" id="drill-res-tip">1.82 mm</span></div>
@@ -1243,18 +1244,18 @@
                         <div class="mb-8">
                             <h4 class="text-sm font-bold text-brand-600 dark:text-brand-400 mb-4 uppercase tracking-wider">1. Innvendige gjenger</h4>
                             <div class="grid grid-cols-2 gap-4 mb-4">
-                                <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Store dia (mm)</label><input type="number" id="gjin-storedia" value="180" oninput="beregnGjengerInnvendig()" class="glass-input glass-input-brand"></div>
-                                <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Stigning (mm)</label><input type="number" id="gjin-stigning" value="3" oninput="beregnGjengerInnvendig()" class="glass-input glass-input-brand"></div>
-                                <div class="col-span-2"><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Justeringfaktor</label><input type="number" step="0.001" id="gjin-justering" value="0.125" oninput="beregnGjengerInnvendig()" class="glass-input glass-input-brand"></div>
+                                <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="gjin-storedia">Store dia (mm)</label><input type="number" id="gjin-storedia" value="180" oninput="beregnGjengerInnvendig()" class="glass-input glass-input-brand"></div>
+                                <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="gjin-stigning">Stigning (mm)</label><input type="number" id="gjin-stigning" value="3" oninput="beregnGjengerInnvendig()" class="glass-input glass-input-brand"></div>
+                                <div class="col-span-2"><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="gjin-justering">Justeringfaktor</label><input type="number" step="0.001" id="gjin-justering" value="0.125" oninput="beregnGjengerInnvendig()" class="glass-input glass-input-brand"></div>
                             </div>
                             <div class="bg-brand-50/80 dark:bg-brand-900/30 p-4 rounded-xl border-l-4 border-brand-500 flex justify-between items-center shadow-inner"><span class="text-brand-800 dark:text-brand-300 font-bold">Gibbs dia:</span><span class="font-mono text-lg font-extrabold text-brand-600 dark:text-brand-400" id="gjin-res-lilledia">0,00 mm</span></div>
                         </div>
                         <div class="border-t border-slate-200 dark:border-slate-800 pt-6">
                             <h4 class="text-sm font-bold text-blue-600 dark:text-blue-400 mb-4 uppercase tracking-wider">2. Utvendige gjenger</h4>
                             <div class="grid grid-cols-2 gap-4 mb-4">
-                                <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Store dia (mm)</label><input type="number" id="gjut-storedia" value="30" oninput="beregnGjengerUtvendig()" class="glass-input glass-input-blue"></div>
-                                <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Stigning (mm)</label><input type="number" id="gjut-stigning" value="2" oninput="beregnGjengerUtvendig()" class="glass-input glass-input-blue"></div>
-                                <div class="col-span-2"><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Justeringfaktor</label><input type="number" step="0.001" id="gjut-justering" value="0.25" oninput="beregnGjengerUtvendig()" class="glass-input glass-input-blue"></div>
+                                <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="gjut-storedia">Store dia (mm)</label><input type="number" id="gjut-storedia" value="30" oninput="beregnGjengerUtvendig()" class="glass-input glass-input-blue"></div>
+                                <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="gjut-stigning">Stigning (mm)</label><input type="number" id="gjut-stigning" value="2" oninput="beregnGjengerUtvendig()" class="glass-input glass-input-blue"></div>
+                                <div class="col-span-2"><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="gjut-justering">Justeringfaktor</label><input type="number" step="0.001" id="gjut-justering" value="0.25" oninput="beregnGjengerUtvendig()" class="glass-input glass-input-blue"></div>
                             </div>
                             <div class="bg-blue-50/80 dark:bg-blue-900/30 p-4 rounded-xl border-l-4 border-blue-500 flex justify-between items-center shadow-inner"><span class="text-blue-800 dark:text-blue-300 font-bold">Gibbs dia:</span><span class="font-mono text-lg font-extrabold text-blue-600 dark:text-blue-400" id="gjut-res-lilledia">0,00 mm</span></div>
                         </div>
@@ -1276,7 +1277,7 @@
                         </div>
                         <div class="grid grid-cols-2 gap-4 mb-6">
                             <div class="col-span-2">
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Hva vil du beregne?</label>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="taper-mode">Hva vil du beregne?</label>
                                 <select id="taper-mode" class="glass-input glass-input-indigo" onchange="byttKonusModus()">
                                     <option value="find_angle" selected>Finn Vinkel & Forhold (ut fra D1, D2, L)</option>
                                     <option value="find_d1">Finn Store Dia D1 (ut fra D2, L, halve vinkel)</option>
@@ -1284,10 +1285,10 @@
                                     <option value="find_len">Finn Lengde Z (ut fra D1, D2, halve vinkel)</option>
                                 </select>
                             </div>
-                            <div id="box-taper-d1"><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Store Dia D1 (mm)</label><input type="number" step="0.01" id="taper-d1" value="50" oninput="beregnKonus()" class="glass-input glass-input-indigo"></div>
-                            <div id="box-taper-d2"><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Lille Dia D2 (mm)</label><input type="number" step="0.01" id="taper-d2" value="46" oninput="beregnKonus()" class="glass-input glass-input-indigo"></div>
-                            <div id="box-taper-len"><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Lengde Z (mm)</label><input type="number" step="0.01" id="taper-len" value="2" oninput="beregnKonus()" class="glass-input glass-input-indigo"></div>
-                            <div id="box-taper-ang" style="display:none;"><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Halv vinkel α/2 (°)</label><input type="number" step="0.001" id="taper-ang" value="45" oninput="beregnKonus()" class="glass-input glass-input-indigo"></div>
+                            <div id="box-taper-d1"><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="taper-d1">Store Dia D1 (mm)</label><input type="number" step="0.01" id="taper-d1" value="50" oninput="beregnKonus()" class="glass-input glass-input-indigo"></div>
+                            <div id="box-taper-d2"><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="taper-d2">Lille Dia D2 (mm)</label><input type="number" step="0.01" id="taper-d2" value="46" oninput="beregnKonus()" class="glass-input glass-input-indigo"></div>
+                            <div id="box-taper-len"><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="taper-len">Lengde Z (mm)</label><input type="number" step="0.01" id="taper-len" value="2" oninput="beregnKonus()" class="glass-input glass-input-indigo"></div>
+                            <div id="box-taper-ang" style="display:none;"><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="taper-ang">Halv vinkel α/2 (°)</label><input type="number" step="0.001" id="taper-ang" value="45" oninput="beregnKonus()" class="glass-input glass-input-indigo"></div>
                         </div>
                         <div class="bg-indigo-50/80 dark:bg-indigo-900/30 p-5 rounded-2xl border-l-4 border-indigo-500 space-y-2.5 font-medium shadow-inner">
                             <div class="flex justify-between items-center"><span class="text-indigo-800 dark:text-indigo-300 font-bold text-sm">Halv vinkel (Dreievinkel α/2):</span><span class="font-mono text-lg font-extrabold text-indigo-600 dark:text-indigo-400" id="taper-res-half">45.000°</span></div>
@@ -1300,8 +1301,8 @@
                         <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2 flex items-center"><i data-lucide="disc" class="w-6 h-6 mr-3 text-brand-500"></i> C-Akse Gradering</h3>
                         <p class="text-sm text-slate-500 dark:text-slate-400 mb-6 border-b border-slate-200 dark:border-slate-800 pb-4 font-medium">Omregning fra lineær mating til grader/min.</p>
                         <div class="grid grid-cols-2 gap-5 mb-6">
-                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Mating mm/min (Vf)</label><input type="number" id="deg-mmmin" value="1400" oninput="beregnGraderPrMin()" class="glass-input glass-input-brand"></div>
-                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Emnediameter</label><input type="number" step="0.01" id="deg-dia" value="3.14" oninput="beregnGraderPrMin()" class="glass-input glass-input-brand"></div>
+                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="deg-mmmin">Mating mm/min (Vf)</label><input type="number" id="deg-mmmin" value="1400" oninput="beregnGraderPrMin()" class="glass-input glass-input-brand"></div>
+                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="deg-dia">Emnediameter</label><input type="number" step="0.01" id="deg-dia" value="3.14" oninput="beregnGraderPrMin()" class="glass-input glass-input-brand"></div>
                         </div>
                         <div class="bg-brand-50/80 dark:bg-brand-900/30 p-5 rounded-2xl border-l-4 border-brand-500 grid grid-cols-2 md:grid-cols-4 gap-4 font-medium shadow-inner">
                             <div><span class="block text-xs text-brand-800 dark:text-brand-300 font-bold">Omkrets:</span><span class="font-mono text-base font-bold text-brand-700 dark:text-brand-400" id="deg-res-omkrets">0,00 mm</span></div>
@@ -1316,7 +1317,7 @@
                         <p class="text-sm text-slate-500 dark:text-slate-400 mb-6 border-b border-slate-200 dark:border-slate-800 pb-4 font-medium">Beregn oppnådd Ra ved dreiing ut fra neseradius ($r_\varepsilon$) og mating ($f_n$).</p>
                         <div class="grid grid-cols-3 gap-4 mb-6">
                             <div>
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Neseradius (mm)</label>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="ra-re">Neseradius (mm)</label>
                                 <select id="ra-re" onchange="beregnOverflate('fn')" class="glass-input glass-input-amber">
                                     <option value="0.2">R 0.2 mm</option>
                                     <option value="0.4">R 0.4 mm</option>
@@ -1325,8 +1326,8 @@
                                     <option value="1.6">R 1.6 mm</option>
                                 </select>
                             </div>
-                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Mating fn (mm/o)</label><input type="number" step="0.01" id="ra-fn" value="0.18" oninput="beregnOverflate('fn')" class="glass-input glass-input-amber"></div>
-                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Krav Ra (µm)</label><input type="number" step="0.1" id="ra-target" value="1.6" oninput="beregnOverflate('ra')" class="glass-input glass-input-amber"></div>
+                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="ra-fn">Mating fn (mm/o)</label><input type="number" step="0.01" id="ra-fn" value="0.18" oninput="beregnOverflate('fn')" class="glass-input glass-input-amber"></div>
+                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="ra-target">Krav Ra (µm)</label><input type="number" step="0.1" id="ra-target" value="1.6" oninput="beregnOverflate('ra')" class="glass-input glass-input-amber"></div>
                         </div>
                         <div class="bg-amber-50/80 dark:bg-amber-900/30 p-5 rounded-2xl border-l-4 border-amber-500 space-y-2.5 font-medium shadow-inner">
                             <div class="flex justify-between items-center"><span class="text-amber-800 dark:text-amber-300 font-bold text-sm">Beregnet ruhet:</span><span class="font-mono text-xl font-extrabold text-amber-600 dark:text-amber-400" id="ra-res-val">Ra 1.30 µm</span></div>
@@ -1430,7 +1431,7 @@
                         <p class="text-sm text-slate-500 dark:text-slate-400 mb-6 border-b border-slate-200 dark:border-slate-800 pb-4 font-medium">Anbefalte startverdier for skjærehastighet (Vc) og mating.</p>
                         <div class="grid grid-cols-2 gap-4 mb-6">
                             <div class="col-span-2">
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Materiale</label>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="mat-select">Materiale</label>
                                 <select id="mat-select" onchange="oppdaterMaterialeData()" class="glass-input glass-input-emerald">
                                     <option value="s355" selected>Konstruksjonsstål (S355 / St52)</option>
                                     <option value="c45">Seigherdet / Karbonstål (C45 / 42CrMo4)</option>
@@ -1442,7 +1443,7 @@
                                 </select>
                             </div>
                             <div class="col-span-2">
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Operasjon</label>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="op-type-select">Operasjon</label>
                                 <select id="op-type-select" onchange="oppdaterMaterialeData()" class="glass-input glass-input-emerald">
                                     <option value="mill_rough" selected>Fresing – Grov (Roughing)</option>
                                     <option value="mill_finish">Fresing – Slett (Finishing)</option>
@@ -1451,7 +1452,7 @@
                                 </select>
                             </div>
                             <div><label id="mat-dia-label" for="mat-dia" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Verktøydiameter (mm)</label><input type="number" id="mat-dia" value="12" oninput="oppdaterMaterialeData()" aria-describedby="mat-dia-help" class="glass-input glass-input-emerald"></div>
-                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Antall skjær (z)</label><input type="number" id="mat-z" value="4" oninput="oppdaterMaterialeData()" class="glass-input glass-input-emerald"></div>
+                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="mat-z">Antall skjær (z)</label><input type="number" id="mat-z" value="4" oninput="oppdaterMaterialeData()" class="glass-input glass-input-emerald"></div>
                             <p id="mat-dia-help" class="col-span-2 text-xs text-slate-500 dark:text-slate-400">Fresing: bruk fresens diameter.</p>
                         </div>
                         <div class="bg-emerald-50/80 dark:bg-emerald-900/30 p-5 rounded-2xl border-l-4 border-emerald-500 space-y-2.5 font-medium shadow-inner">
@@ -1465,10 +1466,10 @@
                         <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2 flex items-center"><i data-lucide="droplets" class="w-6 h-6 mr-3 text-sky-500"></i> Kjølevæske & Refraktometer (Brix)</h3>
                         <p class="text-sm text-slate-500 dark:text-slate-400 mb-6 border-b border-slate-200 dark:border-slate-800 pb-4 font-medium">Beregn faktisk konsentrasjon og hvor mye ren olje som må etterfylles.</p>
                         <div class="grid grid-cols-2 gap-4 mb-6">
-                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Tankvolum (Liter)</label><input type="number" id="cool-vol" value="250" oninput="beregnKjolevaeske()" class="glass-input glass-input-sky"></div>
-                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Refraktometer-faktor</label><input type="number" step="0.05" id="cool-factor" value="1.4" oninput="beregnKjolevaeske()" class="glass-input glass-input-sky"></div>
-                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Avlest Brix (%)</label><input type="number" step="0.1" id="cool-brix" value="3.5" oninput="beregnKjolevaeske()" class="glass-input glass-input-sky"></div>
-                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Ønsket mål (%)</label><input type="number" step="0.5" id="cool-target" value="8.0" oninput="beregnKjolevaeske()" class="glass-input glass-input-sky"></div>
+                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="cool-vol">Tankvolum (Liter)</label><input type="number" id="cool-vol" value="250" oninput="beregnKjolevaeske()" class="glass-input glass-input-sky"></div>
+                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="cool-factor">Refraktometer-faktor</label><input type="number" step="0.05" id="cool-factor" value="1.4" oninput="beregnKjolevaeske()" class="glass-input glass-input-sky"></div>
+                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="cool-brix">Avlest Brix (%)</label><input type="number" step="0.1" id="cool-brix" value="3.5" oninput="beregnKjolevaeske()" class="glass-input glass-input-sky"></div>
+                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="cool-target">Ønsket mål (%)</label><input type="number" step="0.5" id="cool-target" value="8.0" oninput="beregnKjolevaeske()" class="glass-input glass-input-sky"></div>
                         </div>
                         <div class="bg-sky-50/80 dark:bg-sky-900/30 p-5 rounded-2xl border-l-4 border-sky-500 space-y-2.5 font-medium shadow-inner">
                             <div class="flex justify-between items-center"><span class="text-sky-800 dark:text-sky-300 font-bold text-sm">Faktisk konsentrasjon:</span><span class="font-mono text-lg font-bold text-sky-700 dark:text-sky-400" id="cool-res-actual">4.9 %</span></div>
@@ -1486,7 +1487,7 @@
                         <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2 flex items-center"><i data-lucide="settings-2" class="w-6 h-6 mr-3 text-amber-500"></i> Gjenge- & Kjernebor-tabell</h3>
                         <p class="text-sm text-slate-500 dark:text-slate-400 mb-6 border-b border-slate-200 dark:border-slate-800 pb-4 font-medium">Borstørrelse for både skjæretapp og formtapp (rulletapp).</p>
                         <div class="mb-6">
-                            <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Velg Gjengedimensjon</label>
+                            <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="tap-select">Velg Gjengedimensjon</label>
                             <select id="tap-select" onchange="oppdaterGjengeTabell()" class="glass-input glass-input-amber">
                                 <optgroup label="Metrisk Grovgjenge (M)">
                                     <option value="M3x0.5">M3 × 0.5</option>
@@ -1534,7 +1535,7 @@
                         <p class="text-sm text-slate-500 dark:text-slate-400 mb-6 border-b border-slate-200 dark:border-slate-800 pb-4 font-medium">Nominelle mål for ytter-, mellom- og kjernediameter.</p>
                         <div class="grid grid-cols-3 gap-3 mb-6">
                             <div>
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">M-størrelse</label>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="ttol-select">M-størrelse</label>
                                 <select id="ttol-select" onchange="oppdaterToleranseStigninger()" class="glass-input glass-input-emerald">
                                     <option value="3">M3</option>
                                     <option value="6">M6</option>
@@ -1549,11 +1550,11 @@
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Stigning (P)</label>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="ttol-pitch">Stigning (P)</label>
                                 <select id="ttol-pitch" onchange="beregnGjengeToleranse()" class="glass-input glass-input-emerald"></select>
                             </div>
                             <div>
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Toleranse</label>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="ttol-fit">Toleranse</label>
                                 <select id="ttol-fit" onchange="beregnGjengeToleranse()" class="glass-input glass-input-emerald">
                                     <option value="6H" selected>6H (Innvendig)</option>
                                     <option value="6g">6g (Utvendig)</option>
@@ -1573,7 +1574,7 @@
                         <p class="text-sm text-slate-500 dark:text-slate-400 mb-6 border-b border-slate-200 dark:border-slate-800 pb-4 font-medium">Anbefalt moment (Nm), forspenningskraft og nøkkelvidde (NV / Unbrako).</p>
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
                             <div>
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Boltdimensjon</label>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="torque-size">Boltdimensjon</label>
                                 <select id="torque-size" onchange="beregnBoltMoment()" class="glass-input glass-input-amber">
                                     <option value="M4">M4 × 0.7</option>
                                     <option value="M5">M5 × 0.8</option>
@@ -1590,7 +1591,7 @@
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Fasthetsklasse</label>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="torque-grade">Fasthetsklasse</label>
                                 <select id="torque-grade" onchange="beregnBoltMoment()" class="glass-input glass-input-amber">
                                     <option value="8.8" selected>8.8 (Standard stålbolt)</option>
                                     <option value="10.9">10.9 (Høyfast bolt)</option>
@@ -1600,7 +1601,7 @@
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Friksjon / Smøring</label>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="torque-fric">Friksjon / Smøring</label>
                                 <select id="torque-fric" onchange="beregnBoltMoment()" class="glass-input glass-input-amber">
                                     <option value="0.14" selected>µ = 0.14 (Tørr / lett oljet standard)</option>
                                     <option value="0.12">µ = 0.12 (Smurt / oljet)</option>
@@ -1661,11 +1662,11 @@
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                             <div>
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Nominell Diameter Ø (1 – 500 mm)</label>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="iso-dia">Nominell Diameter Ø (1 – 500 mm)</label>
                                 <input type="number" step="0.5" min="1" max="500" id="iso-dia" value="40" oninput="beregnIso()" class="glass-input glass-input-emerald">
                             </div>
                             <div>
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Toleranseklasse (Hull / Aksling)</label>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="iso-class">Toleranseklasse (Hull / Aksling)</label>
                                 <select id="iso-class" onchange="beregnIso()" class="glass-input glass-input-emerald">
                                     <optgroup label="Hull – H-rekke (Standard enhetshull)">
                                         <option value="H5">H5 (Presisjonshull)</option>
@@ -1783,11 +1784,11 @@
                         <p class="text-sm text-slate-500 dark:text-slate-400 mb-6 border-b border-slate-200 dark:border-slate-800 pb-4 font-medium">Frie mål for lengder, faser/radier og vinkler på tegning.</p>
                         <div class="grid grid-cols-2 gap-4 mb-6">
                             <div>
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Nominelt mål (mm)</label>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="iso2768-dim">Nominelt mål (mm)</label>
                                 <input type="number" step="0.1" min="0.5" max="4000" id="iso2768-dim" value="85" oninput="beregnIso2768()" class="glass-input glass-input-blue">
                             </div>
                             <div>
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Toleranseklasse</label>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="iso2768-class">Toleranseklasse</label>
                                 <select id="iso2768-class" onchange="beregnIso2768()" class="glass-input glass-input-blue">
                                     <option value="f">f – Fin (Fine)</option>
                                     <option value="m" selected>m – Middels (Medium - Standard)</option>
@@ -1808,7 +1809,7 @@
                         <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2 flex items-center"><i data-lucide="key" class="w-6 h-6 mr-3 text-indigo-500"></i> Kilespor-tabell (DIN 6885-1)</h3>
                         <p class="text-sm text-slate-500 dark:text-slate-400 mb-6 border-b border-slate-200 dark:border-slate-800 pb-4 font-medium">Standard kilebredde (b), kilehøyde (h) og spordybde i aksel (t1) og nav (t2).</p>
                         <div class="mb-6">
-                            <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Aksel- / Hulldiameter Ø (6 – 230 mm)</label>
+                            <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="key-dia">Aksel- / Hulldiameter Ø (6 – 230 mm)</label>
                             <input type="number" step="0.5" min="6" max="230" id="key-dia" value="40" oninput="beregnKilespor()" class="glass-input glass-input-indigo">
                         </div>
                         <div class="bg-indigo-50/80 dark:bg-indigo-900/30 p-5 rounded-2xl border-l-4 border-indigo-500 space-y-2.5 font-medium shadow-inner">
@@ -1827,7 +1828,7 @@
                     <p class="text-sm text-slate-500 dark:text-slate-400 mb-6 border-b border-slate-200 dark:border-slate-800 pb-4 font-medium">Beregn vekt på bolt/aksling, rør eller plate før løft og maskinering.</p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                         <div>
-                            <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Geometri</label>
+                            <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="w-type">Geometri</label>
                             <select id="w-type" onchange="byttVektForm()" class="glass-input glass-input-emerald">
                                 <option value="shaft" selected>Rundstang / Aksling</option>
                                 <option value="pipe">Rør / Emnerør</option>
@@ -1835,7 +1836,7 @@
                             </select>
                         </div>
                         <div>
-                            <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Materialtetthet</label>
+                            <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="w-mat">Materialtetthet</label>
                             <select id="w-mat" onchange="beregnVekt()" class="glass-input glass-input-emerald">
                                 <option value="7.85" selected>Stål (7.85 g/cm³)</option>
                                 <option value="8.00">Rustfritt 316 (8.00 g/cm³)</option>
@@ -1848,18 +1849,18 @@
                     </div>
 
                     <div id="w-inputs-shaft" class="grid grid-cols-2 gap-4 mb-6">
-                        <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Diameter Ø (mm)</label><input type="number" id="ws-d" value="100" oninput="beregnVekt()" class="glass-input glass-input-emerald"></div>
-                        <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Lengde L (mm)</label><input type="number" id="ws-l" value="500" oninput="beregnVekt()" class="glass-input glass-input-emerald"></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="ws-d">Diameter Ø (mm)</label><input type="number" id="ws-d" value="100" oninput="beregnVekt()" class="glass-input glass-input-emerald"></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="ws-l">Lengde L (mm)</label><input type="number" id="ws-l" value="500" oninput="beregnVekt()" class="glass-input glass-input-emerald"></div>
                     </div>
                     <div id="w-inputs-pipe" class="grid grid-cols-3 gap-4 mb-6" style="display:none;">
-                        <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Ytre Ø (mm)</label><input type="number" id="wp-od" value="120" oninput="beregnVekt()" class="glass-input glass-input-emerald"></div>
-                        <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Indre Ø (mm)</label><input type="number" id="wp-id" value="80" oninput="beregnVekt()" class="glass-input glass-input-emerald"></div>
-                        <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Lengde (mm)</label><input type="number" id="wp-pl" value="500" oninput="beregnVekt()" class="glass-input glass-input-emerald"></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="wp-od">Ytre Ø (mm)</label><input type="number" id="wp-od" value="120" oninput="beregnVekt()" class="glass-input glass-input-emerald"></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="wp-id">Indre Ø (mm)</label><input type="number" id="wp-id" value="80" oninput="beregnVekt()" class="glass-input glass-input-emerald"></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="wp-pl">Lengde (mm)</label><input type="number" id="wp-pl" value="500" oninput="beregnVekt()" class="glass-input glass-input-emerald"></div>
                     </div>
                     <div id="w-inputs-plate" class="grid grid-cols-3 gap-4 mb-6" style="display:none;">
-                        <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Lengde (mm)</label><input type="number" id="wp-l" value="500" oninput="beregnVekt()" class="glass-input glass-input-emerald"></div>
-                        <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Bredde (mm)</label><input type="number" id="wp-b" value="200" oninput="beregnVekt()" class="glass-input glass-input-emerald"></div>
-                        <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Tykkelse (mm)</label><input type="number" id="wp-t" value="20" oninput="beregnVekt()" class="glass-input glass-input-emerald"></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="wp-l">Lengde (mm)</label><input type="number" id="wp-l" value="500" oninput="beregnVekt()" class="glass-input glass-input-emerald"></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="wp-b">Bredde (mm)</label><input type="number" id="wp-b" value="200" oninput="beregnVekt()" class="glass-input glass-input-emerald"></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="wp-t">Tykkelse (mm)</label><input type="number" id="wp-t" value="20" oninput="beregnVekt()" class="glass-input glass-input-emerald"></div>
                     </div>
 
                     <div class="bg-emerald-50/80 dark:bg-emerald-900/30 p-5 rounded-2xl border-l-4 border-emerald-500 flex justify-between items-center shadow-inner">
@@ -1876,8 +1877,8 @@
                         <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2 flex items-center"><i data-lucide="circle-dashed" class="w-6 h-6 mr-3 text-indigo-500"></i> Boltsirkel (PCD) & Kordelengde</h3>
                         <p class="text-sm text-slate-500 dark:text-slate-400 mb-6 border-b border-slate-200 dark:border-slate-800 pb-4 font-medium">Finn senteravstand mellom nabohull på en flens.</p>
                         <div class="grid grid-cols-2 gap-4 mb-6">
-                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Boltsirkel Ø (PCD)</label><input type="number" id="pcd-dia" value="200" oninput="beregnPcd()" class="glass-input glass-input-indigo"></div>
-                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Antall hull</label><input type="number" id="pcd-num" value="8" oninput="beregnPcd()" class="glass-input glass-input-indigo"></div>
+                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="pcd-dia">Boltsirkel Ø (PCD)</label><input type="number" id="pcd-dia" value="200" oninput="beregnPcd()" class="glass-input glass-input-indigo"></div>
+                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="pcd-num">Antall hull</label><input type="number" id="pcd-num" value="8" oninput="beregnPcd()" class="glass-input glass-input-indigo"></div>
                         </div>
                         <div class="bg-indigo-50/80 dark:bg-indigo-900/30 p-5 rounded-2xl border-l-4 border-indigo-500 flex justify-between items-center shadow-inner">
                             <span class="text-indigo-900 dark:text-indigo-200 font-bold text-base">Kordelengde (c-c nabohull):</span>
@@ -1889,8 +1890,8 @@
                         <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2 flex items-center"><i data-lucide="triangle" class="w-6 h-6 mr-3 text-emerald-500"></i> Rettvinklet Trekant (Pythagoras)</h3>
                         <p class="text-sm text-slate-500 dark:text-slate-400 mb-6 border-b border-slate-200 dark:border-slate-800 pb-4 font-medium">Beregn hypotenus (c) og vinkler ut fra katet a og b.</p>
                         <div class="grid grid-cols-2 gap-4 mb-6">
-                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Katet a (Høyde)</label><input type="number" step="0.1" id="tri-a" value="30" oninput="beregnTrekant()" class="glass-input glass-input-emerald"></div>
-                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Katet b (Lengde)</label><input type="number" step="0.1" id="tri-b" value="40" oninput="beregnTrekant()" class="glass-input glass-input-emerald"></div>
+                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="tri-a">Katet a (Høyde)</label><input type="number" step="0.1" id="tri-a" value="30" oninput="beregnTrekant()" class="glass-input glass-input-emerald"></div>
+                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="tri-b">Katet b (Lengde)</label><input type="number" step="0.1" id="tri-b" value="40" oninput="beregnTrekant()" class="glass-input glass-input-emerald"></div>
                         </div>
                         <div class="bg-emerald-50/80 dark:bg-emerald-900/30 p-5 rounded-2xl border-l-4 border-emerald-500 space-y-2 shadow-inner">
                             <div class="flex justify-between items-center"><span class="text-emerald-900 dark:text-emerald-200 font-bold">Hypotenus (c):</span><span class="font-mono text-xl font-extrabold text-emerald-600 dark:text-emerald-400" id="tri-res-c">c: 50.00</span></div>
@@ -1908,7 +1909,7 @@
                         <p class="text-sm text-slate-500 dark:text-slate-400 mb-6 border-b border-slate-200 dark:border-slate-800 pb-4 font-medium">Konverter mellom brøktommer, desimaltommer og millimeter.</p>
                         <div class="space-y-4">
                             <div>
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Hurtigvalg Brøktomme</label>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="conv-frac">Hurtigvalg Brøktomme</label>
                                 <select id="conv-frac" onchange="byttTommeFraksjon()" class="glass-input glass-input-blue">
                                     <option value="0.125">1/8" (0.125")</option>
                                     <option value="0.25">1/4" (0.250")</option>
@@ -1920,8 +1921,8 @@
                                 </select>
                             </div>
                             <div class="grid grid-cols-2 gap-4">
-                                <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Tommer (inch)</label><input type="number" step="0.001" id="conv-inch" value="0.5" oninput="beregnFraTommer()" class="glass-input glass-input-blue"></div>
-                                <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Millimeter (mm)</label><input type="number" step="0.01" id="conv-mm" value="12.700" oninput="beregnFraMm()" class="glass-input glass-input-blue"></div>
+                                <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="conv-inch">Tommer (inch)</label><input type="number" step="0.001" id="conv-inch" value="0.5" oninput="beregnFraTommer()" class="glass-input glass-input-blue"></div>
+                                <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="conv-mm">Millimeter (mm)</label><input type="number" step="0.01" id="conv-mm" value="12.700" oninput="beregnFraMm()" class="glass-input glass-input-blue"></div>
                             </div>
                         </div>
                     </div>
@@ -1931,15 +1932,15 @@
                         <p class="text-sm text-slate-500 dark:text-slate-400 mb-6 border-b border-slate-200 dark:border-slate-800 pb-4 font-medium">PSI til Bar, Pund (lbs) til kg og Fahrenheit til Celsius.</p>
                         <div class="space-y-3">
                             <div class="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-2xl border border-slate-200 dark:border-slate-700/50 flex flex-col sm:flex-row sm:items-center gap-4">
-                                <div class="flex-1"><label class="block text-xs font-semibold text-slate-500 mb-1">Trykk (PSI)</label><input type="number" id="conv-psi" value="100" oninput="beregnTrykkVekt()" class="glass-input glass-input-rose !py-2 !px-3"></div>
+                                <div class="flex-1"><label class="block text-xs font-semibold text-slate-500 mb-1" for="conv-psi">Trykk (PSI)</label><input type="number" id="conv-psi" value="100" oninput="beregnTrykkVekt()" class="glass-input glass-input-rose !py-2 !px-3"></div>
                                 <div class="flex-1"><div class="block text-xs font-semibold text-slate-500 mb-1">Bar</div><div id="res-bar" class="font-mono font-bold text-rose-600 dark:text-rose-400 text-lg mt-1.5">6.9 Bar</div></div>
                             </div>
                             <div class="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-2xl border border-slate-200 dark:border-slate-700/50 flex flex-col sm:flex-row sm:items-center gap-4">
-                                <div class="flex-1"><label class="block text-xs font-semibold text-slate-500 mb-1">Pund (lbs)</label><input type="number" id="conv-lbs" value="50" oninput="beregnTrykkVekt()" class="glass-input glass-input-rose !py-2 !px-3"></div>
+                                <div class="flex-1"><label class="block text-xs font-semibold text-slate-500 mb-1" for="conv-lbs">Pund (lbs)</label><input type="number" id="conv-lbs" value="50" oninput="beregnTrykkVekt()" class="glass-input glass-input-rose !py-2 !px-3"></div>
                                 <div class="flex-1"><div class="block text-xs font-semibold text-slate-500 mb-1">Kilogram (kg)</div><div id="res-kg" class="font-mono font-bold text-rose-600 dark:text-rose-400 text-lg mt-1.5">22.65 kg</div></div>
                             </div>
                             <div class="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-2xl border border-slate-200 dark:border-slate-700/50 flex flex-col sm:flex-row sm:items-center gap-4">
-                                <div class="flex-1"><label class="block text-xs font-semibold text-slate-500 mb-1">Fahrenheit (°F)</label><input type="number" id="conv-f" value="68" oninput="beregnTrykkVekt()" class="glass-input glass-input-rose !py-2 !px-3"></div>
+                                <div class="flex-1"><label class="block text-xs font-semibold text-slate-500 mb-1" for="conv-f">Fahrenheit (°F)</label><input type="number" id="conv-f" value="68" oninput="beregnTrykkVekt()" class="glass-input glass-input-rose !py-2 !px-3"></div>
                                 <div class="flex-1"><div class="block text-xs font-semibold text-slate-500 mb-1">Celsius (°C)</div><div id="res-c" class="font-mono font-bold text-rose-600 dark:text-rose-400 text-lg mt-1.5">20.0 °C</div></div>
                             </div>
                         </div>
@@ -1951,19 +1952,19 @@
                         <p class="text-sm text-slate-500 dark:text-slate-400 mb-6 border-b border-slate-200 dark:border-slate-800 pb-4 font-medium">Konverter mellom Rockwell C (HRC), Brinell (HB), Vickers (HV) og strekkfasthet (MPa / N/mm²) iht. ISO 18265.</p>
                         <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
                             <div>
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Rockwell (HRC)</label>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="hard-hrc">Rockwell (HRC)</label>
                                 <input type="number" step="0.5" id="hard-hrc" value="32" oninput="konverterHardhet('hrc')" class="glass-input glass-input-amber">
                             </div>
                             <div>
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Brinell (HBW)</label>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="hard-hb">Brinell (HBW)</label>
                                 <input type="number" step="1" id="hard-hb" value="301" oninput="konverterHardhet('hb')" class="glass-input glass-input-amber">
                             </div>
                             <div>
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Vickers (HV)</label>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="hard-hv">Vickers (HV)</label>
                                 <input type="number" step="1" id="hard-hv" value="318" oninput="konverterHardhet('hv')" class="glass-input glass-input-amber">
                             </div>
                             <div>
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Strekkfasthet (MPa)</label>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="hard-mpa">Strekkfasthet (MPa)</label>
                                 <input type="number" step="5" id="hard-mpa" value="1030" oninput="konverterHardhet('mpa')" class="glass-input glass-input-amber">
                             </div>
                         </div>
@@ -2061,9 +2062,9 @@
                             <button type="button" onclick="settElbilProfil(95, 22, 480)" class="px-2.5 py-1 rounded-xl text-xs font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Stor SUV (95 kWh)</button>
                         </div>
                         <div class="grid grid-cols-2 gap-4 mb-6">
-                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Batteri (kWh)</label><input type="number" id="charge-battery" value="77" oninput="beregnLadetid()" class="glass-input glass-input-teal"></div>
+                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="charge-battery">Batteri (kWh)</label><input type="number" id="charge-battery" value="77" oninput="beregnLadetid()" class="glass-input glass-input-teal"></div>
                             <div>
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Ladeeffekt (kW)</label>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="charge-type">Ladeeffekt (kW)</label>
                                 <select id="charge-type" onchange="beregnLadetid()" class="glass-input glass-input-teal">
                                     <option value="2.3">2.3 kW (Nødlader 10A)</option>
                                     <option value="3.6">3.6 kW (Hjemmelader 16A 1-fas)</option>
@@ -2074,10 +2075,10 @@
                                     <option value="150">150 kW (Lynlader)</option>
                                 </select>
                             </div>
-                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Start %</label><input type="number" id="charge-start" value="10" oninput="beregnLadetid()" class="glass-input glass-input-teal"></div>
-                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Mål %</label><input type="number" id="charge-target" value="80" oninput="beregnLadetid()" class="glass-input glass-input-teal"></div>
-                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Strømpris (kr/kWh)</label><input type="number" step="0.05" id="charge-price" value="1.30" oninput="syncStrømPris('charge')" class="glass-input glass-input-teal"></div>
-                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Forbruk (kWh/100km)</label><input type="number" step="0.5" id="charge-consumption" value="18" oninput="beregnLadetid()" class="glass-input glass-input-teal"></div>
+                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="charge-start">Start %</label><input type="number" id="charge-start" value="10" oninput="beregnLadetid()" class="glass-input glass-input-teal"></div>
+                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="charge-target">Mål %</label><input type="number" id="charge-target" value="80" oninput="beregnLadetid()" class="glass-input glass-input-teal"></div>
+                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="charge-price">Strømpris (kr/kWh)</label><input type="number" step="0.05" id="charge-price" value="1.30" oninput="syncStrømPris('charge')" class="glass-input glass-input-teal"></div>
+                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="charge-consumption">Forbruk (kWh/100km)</label><input type="number" step="0.5" id="charge-consumption" value="18" oninput="beregnLadetid()" class="glass-input glass-input-teal"></div>
                         </div>
                         <div class="bg-teal-50/80 dark:bg-teal-900/30 p-5 rounded-2xl border-l-4 border-teal-500 space-y-2.5 font-medium shadow-inner">
                             <div class="flex justify-between items-center"><span class="text-teal-800 dark:text-teal-300 font-bold text-sm">Ladetid:</span><span class="font-mono text-xl font-extrabold text-teal-600 dark:text-teal-400" id="res-charge-time">7t 18m</span></div>
@@ -2090,9 +2091,9 @@
                         <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2 flex items-center"><i data-lucide="snowflake" class="w-6 h-6 mr-3 text-sky-500"></i> Vinterrekkevidde-kalkulator</h3>
                         <p class="text-sm text-slate-500 dark:text-slate-400 mb-6 border-b border-slate-200 dark:border-slate-800 pb-4 font-medium">Estimer reell rekkevidde ved kuldegrader og vinterføre.</p>
                         <div class="grid grid-cols-2 gap-4 mb-6">
-                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">WLTP Rekkevidde (km)</label><input type="number" id="winter-wltp" value="500" oninput="beregnVinter()" class="glass-input glass-input-sky"></div>
+                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="winter-wltp">WLTP Rekkevidde (km)</label><input type="number" id="winter-wltp" value="500" oninput="beregnVinter()" class="glass-input glass-input-sky"></div>
                             <div>
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Temperatur / Føre</label>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="winter-temp">Temperatur / Føre</label>
                                 <select id="winter-temp" onchange="beregnVinter()" class="glass-input glass-input-sky">
                                     <option value="0">20°C Sommer (0% tap)</option>
                                     <option value="10">5°C Høst / Vår (-10%)</option>
@@ -2122,7 +2123,7 @@
 
                         <div class="grid grid-cols-2 gap-4 mb-5">
                             <div class="col-span-2">
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Strømordning</label>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="pwr-scheme">Strømordning</label>
                                 <select id="pwr-scheme" onchange="beregnStromTariff()" class="glass-input glass-input-teal">
                                     <option value="spot_support" selected>Spotpris m/ 90% Strømstøtte (over 93,75 øre inkl. mva)</option>
                                     <option value="norgespris">Norgespris fastpris (50 øre/kWh inkl. mva)</option>
@@ -2130,15 +2131,15 @@
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Spotpris inkl. mva (kr/kWh)</label>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="pwr-spot">Spotpris inkl. mva (kr/kWh)</label>
                                 <input type="number" step="0.05" id="pwr-spot" value="1.45" oninput="beregnStromTariff()" class="glass-input glass-input-teal">
                             </div>
                             <div>
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Energiledd nettleie (kr/kWh)</label>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="pwr-grid">Energiledd nettleie (kr/kWh)</label>
                                 <input type="number" step="0.05" id="pwr-grid" value="0.45" oninput="beregnStromTariff()" class="glass-input glass-input-teal">
                             </div>
                             <div>
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Ønsket Kapasitetstrinn (Maks)</label>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="pwr-step">Ønsket Kapasitetstrinn (Maks)</label>
                                 <select id="pwr-step" onchange="beregnStromTariff()" class="glass-input glass-input-teal">
                                     <option value="5">Trinn 2: Opptil 5 kW (~275 kr/mnd)</option>
                                     <option value="10" selected>Trinn 3: 5 – 10 kW (~440 kr/mnd)</option>
@@ -2147,7 +2148,7 @@
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Husets øvrige trekk (kW)</label>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="pwr-house-kw">Husets øvrige trekk (kW)</label>
                                 <input type="number" step="0.5" id="pwr-house-kw" value="2.5" oninput="beregnStromTariff()" class="glass-input glass-input-teal">
                             </div>
                         </div>
@@ -2176,7 +2177,7 @@
                         <p class="text-sm text-slate-500 dark:text-slate-400 mb-6 border-b border-slate-200 dark:border-slate-800 pb-4 font-medium">Regn ut hva varmepumpe, kompressor eller varmeovn koster i drift.</p>
                         <div class="grid grid-cols-2 gap-4 mb-6">
                             <div class="col-span-2">
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Hurtigvalg apparat</label>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="app-quick">Hurtigvalg apparat</label>
                                 <select id="app-quick" onchange="byttApparat()" class="glass-input glass-input-amber">
                                     <option value="2000" selected>Varmeovn / Vifteovn (2000 W)</option>
                                     <option value="1200">Varmepumpe snitt (1200 W)</option>
@@ -2184,9 +2185,9 @@
                                     <option value="15000">CNC Maskin i drift (15 000 W)</option>
                                 </select>
                             </div>
-                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Effekt (Watt)</label><input type="number" id="app-watt" value="2000" oninput="beregnApparat()" class="glass-input glass-input-amber"></div>
-                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Timer pr. døgn</label><input type="number" id="app-hours" value="8" oninput="beregnApparat()" class="glass-input glass-input-amber"></div>
-                            <div class="col-span-2"><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Strømpris (kr/kWh)</label><input type="number" step="0.05" id="app-price" value="1.30" oninput="syncStrømPris('app')" class="glass-input glass-input-amber"></div>
+                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="app-watt">Effekt (Watt)</label><input type="number" id="app-watt" value="2000" oninput="beregnApparat()" class="glass-input glass-input-amber"></div>
+                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="app-hours">Timer pr. døgn</label><input type="number" id="app-hours" value="8" oninput="beregnApparat()" class="glass-input glass-input-amber"></div>
+                            <div class="col-span-2"><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="app-price">Strømpris (kr/kWh)</label><input type="number" step="0.05" id="app-price" value="1.30" oninput="syncStrømPris('app')" class="glass-input glass-input-amber"></div>
                         </div>
                         <div class="bg-amber-50/80 dark:bg-amber-900/30 p-5 rounded-2xl border-l-4 border-amber-500 space-y-2.5 font-medium shadow-inner">
                             <div class="flex justify-between items-center"><span class="text-amber-800 dark:text-amber-300 font-bold text-sm">Pris pr. time:</span><span class="font-mono text-base font-bold text-amber-700 dark:text-amber-400" id="res-app-hour">2.60 kr</span></div>
@@ -2213,15 +2214,15 @@
                             <span class="block text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-2">1. Originalt hjul (Vognkort)</span>
                             <div class="grid grid-cols-3 gap-3">
                                 <div>
-                                    <label class="block text-xs font-semibold text-slate-500 mb-1">Bredde (mm)</label>
+                                    <label class="block text-xs font-semibold text-slate-500 mb-1" for="tire1-w">Bredde (mm)</label>
                                     <input type="number" step="5" id="tire1-w" value="255" oninput="beregnDekkDimensjon()" class="glass-input glass-input-indigo !py-2">
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-semibold text-slate-500 mb-1">Profil (%)</label>
+                                    <label class="block text-xs font-semibold text-slate-500 mb-1" for="tire1-p">Profil (%)</label>
                                     <input type="number" step="5" id="tire1-p" value="45" oninput="beregnDekkDimensjon()" class="glass-input glass-input-indigo !py-2">
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-semibold text-slate-500 mb-1">Felg (Tommer)</label>
+                                    <label class="block text-xs font-semibold text-slate-500 mb-1" for="tire1-r">Felg (Tommer)</label>
                                     <input type="number" step="1" id="tire1-r" value="19" oninput="beregnDekkDimensjon()" class="glass-input glass-input-indigo !py-2">
                                 </div>
                             </div>
@@ -2232,15 +2233,15 @@
                             <span class="block text-xs font-mono font-bold uppercase tracking-wider text-indigo-500 mb-2">2. Nytt hjul (Sammenligning)</span>
                             <div class="grid grid-cols-3 gap-3">
                                 <div>
-                                    <label class="block text-xs font-semibold text-slate-500 mb-1">Bredde (mm)</label>
+                                    <label class="block text-xs font-semibold text-slate-500 mb-1" for="tire2-w">Bredde (mm)</label>
                                     <input type="number" step="5" id="tire2-w" value="235" oninput="beregnDekkDimensjon()" class="glass-input glass-input-indigo !py-2">
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-semibold text-slate-500 mb-1">Profil (%)</label>
+                                    <label class="block text-xs font-semibold text-slate-500 mb-1" for="tire2-p">Profil (%)</label>
                                     <input type="number" step="5" id="tire2-p" value="55" oninput="beregnDekkDimensjon()" class="glass-input glass-input-indigo !py-2">
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-semibold text-slate-500 mb-1">Felg (Tommer)</label>
+                                    <label class="block text-xs font-semibold text-slate-500 mb-1" for="tire2-r">Felg (Tommer)</label>
                                     <input type="number" step="1" id="tire2-r" value="18" oninput="beregnDekkDimensjon()" class="glass-input glass-input-indigo !py-2">
                                 </div>
                             </div>
@@ -2266,11 +2267,11 @@
                         <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2 flex items-center"><i data-lucide="fuel" class="w-6 h-6 mr-3 text-emerald-500"></i> Elbil vs Bensin/Diesel</h3>
                         <p class="text-sm text-slate-500 dark:text-slate-400 mb-6 border-b border-slate-200 dark:border-slate-800 pb-4 font-medium">Sammenlign årlig drivstoffkostnad mot elbillading.</p>
                         <div class="grid grid-cols-2 gap-4 mb-6">
-                            <div class="col-span-2"><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Kjørelengde pr. år (km)</label><input type="number" id="save-km" value="15000" oninput="beregnBesparelse()" class="glass-input glass-input-emerald"></div>
-                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Drivstoffpris (kr/l)</label><input type="number" step="0.5" id="save-fuel-price" value="21.5" oninput="beregnBesparelse()" class="glass-input glass-input-emerald"></div>
-                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Forbruk (liter/mil)</label><input type="number" step="0.05" id="save-fuel-cons" value="0.65" oninput="beregnBesparelse()" class="glass-input glass-input-emerald"></div>
-                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Elbil (kWh/mil)</label><input type="number" step="0.1" id="save-ev-cons" value="1.8" oninput="beregnBesparelse()" class="glass-input glass-input-emerald"></div>
-                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Strømpris (kr/kWh)</label><input type="number" step="0.05" id="save-elek-price" value="1.30" oninput="syncStrømPris('save')" class="glass-input glass-input-emerald"></div>
+                            <div class="col-span-2"><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="save-km">Kjørelengde pr. år (km)</label><input type="number" id="save-km" value="15000" oninput="beregnBesparelse()" class="glass-input glass-input-emerald"></div>
+                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="save-fuel-price">Drivstoffpris (kr/l)</label><input type="number" step="0.5" id="save-fuel-price" value="21.5" oninput="beregnBesparelse()" class="glass-input glass-input-emerald"></div>
+                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="save-fuel-cons">Forbruk (liter/mil)</label><input type="number" step="0.05" id="save-fuel-cons" value="0.65" oninput="beregnBesparelse()" class="glass-input glass-input-emerald"></div>
+                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="save-ev-cons">Elbil (kWh/mil)</label><input type="number" step="0.1" id="save-ev-cons" value="1.8" oninput="beregnBesparelse()" class="glass-input glass-input-emerald"></div>
+                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5" for="save-elek-price">Strømpris (kr/kWh)</label><input type="number" step="0.05" id="save-elek-price" value="1.30" oninput="syncStrømPris('save')" class="glass-input glass-input-emerald"></div>
                         </div>
                         <div class="bg-emerald-50/80 dark:bg-emerald-900/30 p-5 rounded-2xl border-l-4 border-emerald-500 space-y-2.5 font-medium shadow-inner">
                             <div class="flex justify-between items-center"><span class="text-emerald-800 dark:text-emerald-300 font-bold text-sm">Spart pr. måned:</span><span class="font-mono text-lg font-bold text-emerald-700 dark:text-emerald-400" id="res-save-month">1454.38 kr</span></div>
@@ -2592,16 +2593,19 @@
     </nav>
 
     <!-- MAIN JAVASCRIPT -->
-    <script defer src="./js/app.js?v=20261130-tool-page-links"></script>
-    <script defer src="./js/manual-library.js?v=20261022-perf"></script>
-    <script defer src="./js/production-addons.js?v=20261130-translations"></script>
+    <script defer src="./js/app-shell.js?v=3"></script>
+    <script defer src="./js/salary-app.js?v=1"></script>
+    <script defer src="./js/cnc-tools-app.js?v=1"></script>
+    <script defer src="./js/app.js?v=20261201-split-modules"></script>
+    <script defer src="./js/manual-library.js?v=20261201-local-pdfjs"></script>
+    <script defer src="./js/production-addons.js?v=20261201-accessible-labels"></script>
     <script defer src="./js/amount-planner.js?v=20261020-lazy-tab-calculations"></script>
-    <script defer src="./js/datetime-tools.js?v=20261020-lazy-tab-calculations"></script>
+    <script defer src="./js/datetime-tools.js?v=20261201-tested-date-core"></script>
     <script defer src="./js/garden-tools.js?v=1"></script>
     <script defer src="./js/skattekalkulator.js?v=10"></script>
     <script defer src="./js/lonn-faktabokser.js?v=1"></script>
-    <script defer src="./js/personal-finance.js?v=2"></script>
-    <script defer src="./js/salary-comparison.js?v=5"></script>
+    <script defer src="./js/personal-finance.js?v=20261201-tested-loan-payment"></script>
+    <script defer src="./js/salary-comparison.js?v=20261201-local-pdfjs"></script>
     <script src="./beta-layout.js?v=14"></script>
 
 </body>

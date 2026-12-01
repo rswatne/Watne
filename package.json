@@ -4,10 +4,20 @@
   "scripts": {
     "watch": "tailwindcss -i ./input.css -o ./style.css --watch",
     "build": "tailwindcss -i ./input.css -o ./style.css --minify",
-    "build:dist": "npm run build && node build-dist.js"
+    "build:dist": "npm run build && node build-dist.js",
+    "serve": "python -m http.server 4173 --directory dist",
+    "test": "node --test tests/*.test.js",
+    "lint": "node scripts/check-project.js",
+    "check": "npm run lint && npm run test && npm run build:dist && node scripts/check-dist.js"
   },
   "devDependencies": {
+    "@fontsource/barlow-condensed": "5.3.0",
+    "@fontsource/inter": "5.3.0",
+    "@fontsource/jetbrains-mono": "5.3.0",
     "html-minifier-terser": "^7.2.0",
+    "lucide": "1.61.0",
+    "parse5": "7.3.0",
+    "pdfjs-dist": "6.5.438",
     "tailwindcss": "^3.4.19"
   }
 }

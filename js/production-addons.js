@@ -37,11 +37,11 @@
                         <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2 flex items-center"><i data-lucide="layers" class="w-6 h-6 mr-3 text-emerald-500"></i> 3D-Print Kostnad & Delekalkulator</h3>
                         <p class="text-sm text-slate-500 dark:text-slate-400 mb-6 border-b border-slate-200 dark:border-slate-800 pb-4 font-medium">Beregn selvkost ut fra filamentvekt, spolepris, strømpris og printtid.</p>
                         <div class="grid grid-cols-2 gap-4 mb-6">
-                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Vekt inkl. support (g)</label><input type="number" step="1" id="p3d-weight" value="85" oninput="beregn3DPrint()" class="glass-input glass-input-emerald"></div>
-                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Spolepris (kr/kg)</label><input type="number" step="10" id="p3d-spool" value="249" oninput="beregn3DPrint()" class="glass-input glass-input-emerald"></div>
-                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Printtid (Timer)</label><input type="number" step="0.25" id="p3d-hours" value="3.5" oninput="beregn3DPrint()" class="glass-input glass-input-emerald"></div>
-                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Snitt effekt (Watt)</label><input type="number" step="10" id="p3d-watt" value="140" oninput="beregn3DPrint()" class="glass-input glass-input-emerald"></div>
-                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Strømpris (kr/kWh)</label><input type="number" step="0.01" min="0" id="p3d-kwh-price" value="1.30" oninput="beregn3DPrint()" class="glass-input glass-input-emerald"></div>
+                            <div><label for="p3d-weight" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Vekt inkl. support (g)</label><input type="number" step="1" id="p3d-weight" value="85" oninput="beregn3DPrint()" class="glass-input glass-input-emerald"></div>
+                            <div><label for="p3d-spool" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Spolepris (kr/kg)</label><input type="number" step="10" id="p3d-spool" value="249" oninput="beregn3DPrint()" class="glass-input glass-input-emerald"></div>
+                            <div><label for="p3d-hours" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Printtid (Timer)</label><input type="number" step="0.25" id="p3d-hours" value="3.5" oninput="beregn3DPrint()" class="glass-input glass-input-emerald"></div>
+                            <div><label for="p3d-watt" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Snitt effekt (Watt)</label><input type="number" step="10" id="p3d-watt" value="140" oninput="beregn3DPrint()" class="glass-input glass-input-emerald"></div>
+                            <div><label for="p3d-kwh-price" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Strømpris (kr/kWh)</label><input type="number" step="0.01" min="0" id="p3d-kwh-price" value="1.30" oninput="beregn3DPrint()" class="glass-input glass-input-emerald"></div>
                         </div>
                         <div class="bg-emerald-50/80 dark:bg-emerald-900/30 p-5 rounded-2xl border-l-4 border-emerald-500 space-y-2.5 font-medium shadow-inner">
                             <div class="flex justify-between items-center"><span class="text-emerald-800 dark:text-emerald-300 font-bold text-sm">Filament / Strøm:</span><span class="font-mono text-base font-bold text-emerald-700 dark:text-emerald-400" id="p3d-res-split">21.17 kr / 0.64 kr</span></div>
@@ -54,7 +54,7 @@
                         <p class="text-sm text-slate-500 dark:text-slate-400 mb-6 border-b border-slate-200 dark:border-slate-800 pb-4 font-medium">Anbefalte laghøyder, linjebredde og tørketid for ulike filamenter.</p>
                         <div class="grid grid-cols-2 gap-4 mb-6">
                             <div>
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Dysestørrelse (mm)</label>
+                                <label for="p3d-nozzle" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Dysestørrelse (mm)</label>
                                 <select id="p3d-nozzle" onchange="beregn3DPrint()" class="glass-input glass-input-amber">
                                     <option value="0.2">0.20 mm (Fin detalj)</option>
                                     <option value="0.4" selected>0.40 mm (Standard)</option>
@@ -63,7 +63,7 @@
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Filamenttype</label>
+                                <label for="p3d-mat" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Filamenttype</label>
                                 <select id="p3d-mat" onchange="beregn3DPrint()" class="glass-input glass-input-amber">
                                     <option value="PLA" selected>PLA / PLA+ / Matte</option>
                                     <option value="PETG">PETG / PETG-HF</option>
@@ -89,7 +89,7 @@
                         <p class="text-sm text-slate-500 dark:text-slate-400 mb-6 border-b border-slate-200 dark:border-slate-800 pb-4 font-medium">Veiledende strømstyrke (A), spenning (V), trådmating og dekkgass.</p>
                         <div class="grid grid-cols-2 gap-4 mb-6">
                             <div>
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Sveiseprosess</label>
+                                <label for="weld-proc" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Sveiseprosess</label>
                                 <select id="weld-proc" onchange="beregnSveising()" class="glass-input glass-input-rose">
                                     <option value="fcaw" selected>Rørtråd / Flux-Cored (1.2 mm)</option>
                                     <option value="mig10">MIG/MAG Solidtråd (1.0 mm)</option>
@@ -98,7 +98,7 @@
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Godstykkelse (mm)</label>
+                                <label for="weld-thick" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Godstykkelse (mm)</label>
                                 <input type="number" step="0.5" min="1" max="30" id="weld-thick" value="6" oninput="beregnSveising()" class="glass-input glass-input-rose">
                             </div>
                         </div>
@@ -112,9 +112,9 @@
                         <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2 flex items-center"><i data-lucide="fold-vertical" class="w-6 h-6 mr-3 text-indigo-500"></i> Plateknekking (Utbredning & V-dyse)</h3>
                         <p class="text-sm text-slate-500 dark:text-slate-400 mb-6 border-b border-slate-200 dark:border-slate-800 pb-4 font-medium">Finn utbredt kappelengde for 90° knekk og anbefalt V-åpning i kantpresse.</p>
                         <div class="grid grid-cols-3 gap-4 mb-6">
-                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Tykkelse t (mm)</label><input type="number" step="0.5" id="bend-t" value="4" oninput="beregnPlateknekk()" class="glass-input glass-input-indigo"></div>
-                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Flens A (mm)</label><input type="number" step="1" id="bend-a" value="100" oninput="beregnPlateknekk()" class="glass-input glass-input-indigo"></div>
-                            <div><label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Flens B (mm)</label><input type="number" step="1" id="bend-b" value="100" oninput="beregnPlateknekk()" class="glass-input glass-input-indigo"></div>
+                            <div><label for="bend-t" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Tykkelse t (mm)</label><input type="number" step="0.5" id="bend-t" value="4" oninput="beregnPlateknekk()" class="glass-input glass-input-indigo"></div>
+                            <div><label for="bend-a" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Flens A (mm)</label><input type="number" step="1" id="bend-a" value="100" oninput="beregnPlateknekk()" class="glass-input glass-input-indigo"></div>
+                            <div><label for="bend-b" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Flens B (mm)</label><input type="number" step="1" id="bend-b" value="100" oninput="beregnPlateknekk()" class="glass-input glass-input-indigo"></div>
                         </div>
                         <div class="bg-indigo-50/80 dark:bg-indigo-900/30 p-5 rounded-2xl border-l-4 border-indigo-500 space-y-2.5 font-medium shadow-inner">
                             <div class="flex justify-between items-center"><span class="text-indigo-800 dark:text-indigo-300 font-bold text-sm">Anbefalt V-dyse (8×t):</span><span class="font-mono text-base font-bold text-indigo-700 dark:text-indigo-300" id="bend-res-vdie">V32 mm (Knekk-fradrag: −6.8 mm)</span></div>

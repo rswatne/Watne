@@ -6,6 +6,7 @@
     <title>Dato- og tidskalkulator | Arbeidstid og ukenummer</title>
     <meta name="description" content="Beregn arbeidstid mellom klokkeslett, datoer og arbeidsdager. Finn tidsrom, frister, datoer og ISO-ukenummer med gratis verktøy.">
     <link rel="canonical" href="https://watne.app/dato-tid/">
+    <link rel="manifest" href="/manifest.json">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="nb_NO">
     <meta property="og:site_name" content="Verkstedsportalen">
@@ -19,14 +20,13 @@
 <meta name="twitter:image" content="https://watne.app/og-image.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Dato- og tidskalkulator", "url": "https://watne.app/dato-tid/", "description": "Beregn arbeidstid mellom klokkeslett, datoer og arbeidsdager. Finn tidsrom, frister, datoer og ISO-ukenummer med gratis verktøy.", "inLanguage": "nb-NO", "isPartOf": {"@type": "WebSite", "name": "Verkstedsportalen", "url": "https://watne.app/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Verkstedsportalen", "item": "https://watne.app/"}, {"@type": "ListItem", "position": 2, "name": "Dato- og tidskalkulator", "item": "https://watne.app/dato-tid/"}]}]}</script>
     <script>if (localStorage.theme === 'dark') document.documentElement.classList.add('dark');</script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/fonts.css">
     <link rel="stylesheet" href="/seo.css?v=20261130-design">
+    <script defer src="/js/pwa.js?v=1"></script>
 </head>
 <body>
     <div class="seo-shell">
-        <header class="seo-header"><a class="seo-brand" href="/">Verkstedsportalen</a><a href="/">Alle verktøy</a></header>
+        <!-- @include:seo-header -->
         <main>
             <p class="seo-eyebrow">Gratis dato- og tidsverktøy</p>
             <h1>Dato- og tidskalkulator for arbeidstid og frister</h1>
@@ -63,7 +63,7 @@
 </section>
 <section><h2>Vanlige spørsmål</h2><h3>Hva skjer hvis sluttiden er før starttiden?</h3><p>Da regner kalkulatoren med at sluttiden er neste dag, slik at 22:00 til 06:00 blir 8 timer.</p><h3>Inkluderer arbeidsdagene helligdager?</h3><p>Nei. Helligdager, ferie og lokale fridager må du trekke fra selv.</p><h3>Hvilken uke er uke 1?</h3><p>Uke 1 er den uken som inneholder årets første torsdag, i henhold til ISO 8601.</p></section><section><h2>Flere verktøy</h2><p class="seo-related"><a href="/lonnskalkulator/">Lønnskalkulator</a><a href="/mengdekalkulator/">Mengdekalkulator</a><a href="/cnc-kalkulator/">CNC-kalkulator</a></p></section>
 </main>
-        <footer class="seo-footer"><a href="/">Verkstedsportalen</a> · Gratis verktøy for verkstedet og hverdagen. <span class="seo-footer-links"><a href="/om/">Om</a> · <a href="/personvern/">Personvern</a> · <a href="/kontakt/">Kontakt</a></span></footer>
+        <!-- @include:seo-footer -->
     </div>
 </body>
 </html>

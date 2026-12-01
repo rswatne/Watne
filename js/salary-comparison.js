@@ -1,9 +1,6 @@
 (function () {
     'use strict';
 
-    const PDFJS_VERSION = '3.11.174';
-    const PDFJS_URL = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${PDFJS_VERSION}/pdf.min.js`;
-    const PDFJS_WORKER_URL = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${PDFJS_VERSION}/pdf.worker.min.js`;
     const MAX_FILE_SIZE = 15 * 1024 * 1024;
     const MAX_PAGES = 5;
     const MONTH_NAMES = ['januar', 'februar', 'mars', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'desember'];
@@ -215,25 +212,9 @@
     }
 
     function loadPdfJs() {
-        if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
-        if (window.salaryComparisonPdfLoader) return window.salaryComparisonPdfLoader;
-
-        window.salaryComparisonPdfLoader = new Promise((resolve, reject) => {
-            const script = document.createElement('script');
-            script.src = PDFJS_URL;
-            script.async = true;
-            script.onload = () => {
-                if (!window.pdfjsLib) {
-                    reject(new Error('PDF-leseren ble lastet, men kunne ikke startes.'));
-                    return;
-                }
-                window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER_URL;
-                resolve(window.pdfjsLib);
-            };
-            script.onerror = () => reject(new Error('Kunne ikke laste PDF-leseren. Kontroller internettforbindelsen, eller fyll inn beløpene manuelt.'));
-            document.head.appendChild(script);
+        return window.loadWatnePdfJs().catch((error) => {
+            throw new Error('Kunne ikke laste PDF-leseren. Fyll inn beløpene manuelt.', { cause: error });
         });
-        return window.salaryComparisonPdfLoader;
     }
 
     async function readPdf(file) {

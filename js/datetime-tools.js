@@ -9,6 +9,7 @@
     const resultError = document.getElementById('datetime-result-error');
     const description = document.getElementById('datetime-mode-description');
     const dayMs = 24 * 60 * 60 * 1000;
+    const { parseDate, dayDifference, countWeekdaysInclusive, isoWeek } = window.WatneCalculations;
     let activeMode = localStorage.getItem('datetime_tools_mode') || 'duration';
     let pageInitialized = false;
     const descriptions = {
@@ -36,40 +37,6 @@
 
     function formatLocalDateTime(date) {
         return `${formatLocalDate(date)}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
-    }
-
-    function parseDate(value) {
-        const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || '');
-        if (!match) return null;
-        const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
-        if (date.getUTCFullYear() !== Number(match[1]) ||
-            date.getUTCMonth() !== Number(match[2]) - 1 ||
-            date.getUTCDate() !== Number(match[3])) return null;
-        return date;
-    }
-
-    function dayDifference(start, end) {
-        return Math.round((end.getTime() - start.getTime()) / dayMs);
-    }
-
-    function countWeekdaysInclusive(start, end) {
-        const totalDays = dayDifference(start, end) + 1;
-        const completeWeeks = Math.floor(totalDays / 7);
-        let weekdays = completeWeeks * 5;
-        const remainingDays = totalDays % 7;
-        for (let offset = 0; offset < remainingDays; offset += 1) {
-            const day = (start.getUTCDay() + offset) % 7;
-            if (day !== 0 && day !== 6) weekdays += 1;
-        }
-        return weekdays;
-    }
-
-    function isoWeek(date) {
-        const thursday = new Date(date.getTime());
-        const day = thursday.getUTCDay() || 7;
-        thursday.setUTCDate(thursday.getUTCDate() + 4 - day);
-        const firstDay = new Date(Date.UTC(thursday.getUTCFullYear(), 0, 1));
-        return Math.ceil(((thursday - firstDay) / dayMs + 1) / 7);
     }
 
     function setError(message) {

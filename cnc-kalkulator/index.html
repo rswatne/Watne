@@ -6,6 +6,7 @@
     <title>CNC-kalkulator for dreiing og fresing | Verkstedsportalen</title>
     <meta name="description" content="Beregn skjærehastighet, turtall og mating for CNC-dreiing og fresing. Finn også gjengediameter, konus og andre nyttige verkstedverdier.">
     <link rel="canonical" href="https://watne.app/cnc-kalkulator/">
+    <link rel="manifest" href="/manifest.json">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="nb_NO">
     <meta property="og:site_name" content="Verkstedsportalen">
@@ -19,14 +20,13 @@
 <meta name="twitter:image" content="https://watne.app/og-image.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "CNC-kalkulator for dreiing og fresing", "url": "https://watne.app/cnc-kalkulator/", "description": "Beregn skjærehastighet, turtall og mating for CNC-dreiing og fresing. Finn også gjengediameter, konus og andre nyttige verkstedverdier.", "inLanguage": "nb-NO", "isPartOf": {"@type": "WebSite", "name": "Verkstedsportalen", "url": "https://watne.app/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Verkstedsportalen", "item": "https://watne.app/"}, {"@type": "ListItem", "position": 2, "name": "CNC-kalkulator for dreiing og fresing", "item": "https://watne.app/cnc-kalkulator/"}]}]}</script>
     <script>if (localStorage.theme === 'dark') document.documentElement.classList.add('dark');</script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/fonts.css">
     <link rel="stylesheet" href="/seo.css?v=20261130-design">
+    <script defer src="/js/pwa.js?v=1"></script>
 </head>
 <body>
     <div class="seo-shell">
-        <header class="seo-header"><a class="seo-brand" href="/">Verkstedsportalen</a><a href="/">Alle verktøy</a></header>
+        <!-- @include:seo-header -->
         <main>
             <p class="seo-eyebrow">Gratis verkstedverktøy</p>
             <h1>CNC-kalkulator for dreiing og fresing</h1>
@@ -88,7 +88,7 @@
 </section>
 <section><h2>Vanlige spørsmål</h2><h3>Hva er forskjellen mellom Vc og turtall?</h3><p>Vc er hastigheten ved skjæreeggen i meter per minutt, mens turtallet er antall omdreininger per minutt. Samme turtall gir høyere Vc på stor diameter enn på liten.</p><h3>Hva er fz?</h3><p>fz er mating per skjær, altså hvor langt verktøyet beveger seg for hvert skjær som går gjennom materialet. Verktøyprodusenten oppgir normalt anbefalt fz.</p><h3>Kan jeg bruke tommer?</h3><p>Formlene fungerer i alle enheter hvis du er konsekvent, men kalkulatoren er laget for mm og meter per minutt.</p><h3>Er verdiene trygge å bruke direkte?</h3><p>Nei. Bruk dem som utgangspunkt og juster etter verktøykatalog, maskin og erfaring.</p></section><section><h2>Flere verktøy</h2><p class="seo-related"><a href="/verktoy-tabeller/">Verktøytabeller</a><a href="/mengdekalkulator/">Mengdekalkulator</a><a href="/dato-tid/">Dato og tid</a></p></section>
 </main>
-        <footer class="seo-footer"><a href="/">Verkstedsportalen</a> · Gratis verktøy for verkstedet og hverdagen. <span class="seo-footer-links"><a href="/om/">Om</a> · <a href="/personvern/">Personvern</a> · <a href="/kontakt/">Kontakt</a></span></footer>
+        <!-- @include:seo-footer -->
     </div>
     <script defer src="/js/seo-calculators.js"></script>
 </body>

@@ -199,14 +199,11 @@
 
     let pdfLoader = null;
     function loadPdfJs() {
-        if (window.pdfjsLib) return Promise.resolve();
+        if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
         if (!pdfLoader) {
-            pdfLoader = new Promise((resolve, reject) => {
-                const script = document.createElement('script');
-                script.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
-                script.onload = resolve;
-                script.onerror = () => { pdfLoader = null; reject(new Error('pdf.js failed to load')); };
-                document.head.appendChild(script);
+            pdfLoader = window.loadWatnePdfJs().catch((error) => {
+                pdfLoader = null;
+                throw error;
             });
         }
         return pdfLoader;
@@ -215,14 +212,14 @@
     async function importFiles(fileList) {
         const files = Array.from(fileList || []);
         if (!files.length) return;
-        await loadPdfJs().catch(() => {});
-        if (!window.pdfjsLib) {
-            status('PDF-leseren kunne ikke lastes. Kontroller internettilkoblingen og prøv igjen.', 'The PDF reader could not load. Check your internet connection and try again.', true);
+        let pdfjs;
+        try {
+            pdfjs = await loadPdfJs();
+        } catch (error) {
+            status('PDF-leseren kunne ikke lastes. Prøv igjen senere.', 'The PDF reader could not load. Please try again later.', true);
             return;
         }
 
-        window.pdfjsLib.GlobalWorkerOptions.workerSrc =
-            'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
         for (let fileIndex = 0; fileIndex < files.length; fileIndex++) {
             const file = files[fileIndex];
             if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
@@ -232,7 +229,7 @@
             status(`Leser ${file.name} (${fileIndex + 1}/${files.length}) …`, `Reading ${file.name} (${fileIndex + 1}/${files.length}) …`);
             try {
                 const data = new Uint8Array(await file.arrayBuffer());
-                const pdf = await window.pdfjsLib.getDocument({ data }).promise;
+                const pdf = await pdfjs.getDocument({ data }).promise;
                 const pages = [];
                 let pagesWithText = 0;
                 for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {

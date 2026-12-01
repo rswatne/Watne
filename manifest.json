@@ -1,0 +1,25 @@
+{
+  "name": "Verkstedsportalen",
+  "short_name": "Verksted",
+  "description": "Kalkulatorer for verksted og hverdag",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#000000",
+  "lang": "nb-NO",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
