@@ -333,6 +333,9 @@
         };
 
         const isoHoleDev = {
+            C: { type: 'EI', vals: [-60, -70, -80, -95, -110, -125, -145, -170, -200, -230, -260, -290, -320] },
+            D: { type: 'EI', vals: [-20, -30, -40, -50, -65, -80, -100, -120, -145, -170, -190, -210, -230] },
+            E: { type: 'EI', vals: [-14, -20, -25, -32, -40, -50, -60, -72, -85, -100, -110, -125, -135] },
             // Nedre avvik (EI) for hull F-H i µm
             F: { type: 'EI', vals: [6, 10, 13, 16, 20, 25, 30, 36, 43, 50, 56, 62, 68] },
             G: { type: 'EI', vals: [2, 4, 5, 6, 7, 9, 10, 12, 14, 15, 17, 18, 20] },
@@ -341,22 +344,66 @@
             K: { type: 'ES', vals: [0, 3, 5, 6, 6, 7, 9, 10, 12, 13, 16, 17, 18] },
             M: { type: 'ES', vals: [-2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
             N: { type: 'ES', vals: [-4, -4, -4, -5, -7, -8, -9, -10, -12, -14, -14, -16, -17] },
-            P: { type: 'ES', vals: [-6, -9, -11, -14, -17, -21, -24, -28, -33, -36, -41, -45, -51] }
+            P: { type: 'ES', vals: [-6, -9, -11, -14, -17, -21, -24, -28, -33, -36, -41, -45, -51] },
+            R: { type: 'ES', vals: [-10, -15, -19, -23, -28, -34, -41, -48, -55, -63, -75, -87, -98] },
+            S: { type: 'ES', vals: [-14, -19, -23, -28, -35, -43, -53, -71, -92, -122, -150, -180, -210] }
         };
 
+        function fyllIsoToleranseMenyer() {
+            const grades = [5, 6, 7, 8, 9, 10, 11];
+            const holeSelect = document.getElementById('iso-hole-class');
+            const shaftSelect = document.getElementById('iso-shaft-class');
+            if (!holeSelect || !shaftSelect) return;
+
+            const holeLetters = ['C', 'D', 'E', 'F', 'G', 'H'];
+            holeLetters.forEach(letter => {
+                grades.forEach(grade => {
+                    holeSelect.add(new Option(`${letter}${grade}`, `${letter}${grade}`));
+                });
+            });
+            [5, 6, 7, 8, 9].forEach(grade => holeSelect.add(new Option(`JS${grade}`, `JS${grade}`)));
+            ['K', 'M', 'N', 'P', 'R', 'S'].forEach(letter => holeSelect.add(new Option(`${letter}7`, `${letter}7`)));
+
+            const shaftLetters = ['c', 'd', 'e', 'f', 'g', 'h'];
+            shaftLetters.forEach(letter => {
+                grades.forEach(grade => {
+                    shaftSelect.add(new Option(`${letter}${grade}`, `${letter}${grade}`));
+                });
+            });
+            [5, 6, 7, 8, 9].forEach(grade => shaftSelect.add(new Option(`js${grade}`, `js${grade}`)));
+            ['k', 'm', 'n', 'p', 'r', 's'].forEach(letter => shaftSelect.add(new Option(`${letter}6`, `${letter}6`)));
+
+            holeSelect.value = 'H7';
+            shaftSelect.value = 'h6';
+        }
+
+        let isoAktivKomponent = 'hole';
+
+        function settIsoKomponent(type, klasse) {
+            isoAktivKomponent = type;
+            beregnIso(klasse);
+            lagreAltState();
+        }
+
         function settIsoHurtig(klasse) {
-            const sel = document.getElementById('iso-class');
+            const isHole = klasse === klasse.toUpperCase();
+            const sel = document.getElementById(isHole ? 'iso-hole-class' : 'iso-shaft-class');
             if (sel) {
                 sel.value = klasse;
-                beregnIso();
+                settIsoKomponent(isHole ? 'hole' : 'shaft', klasse);
                 lagreAltState();
             }
         }
 
-        function beregnIso() {
+        function beregnIso(valgtKlasse) {
             const dRaw = parseFloat(document.getElementById('iso-dia')?.value) || 40;
             const d = Math.max(1, Math.min(500, dRaw));
-            const cls = document.getElementById('iso-class')?.value || 'H7';
+            const holeSelect = document.getElementById('iso-hole-class');
+            const shaftSelect = document.getElementById('iso-shaft-class');
+            const cls = valgtKlasse ||
+                (isoAktivKomponent === 'shaft'
+                    ? shaftSelect?.value || 'h6'
+                    : holeSelect?.value || 'H7');
 
             let stepIdx = isoSteps.findIndex(limit => d <= limit);
             if (stepIdx === -1) stepIdx = isoSteps.length - 1;
@@ -412,7 +459,8 @@
             if (midEl) midEl.innerText = `${midMm.toFixed(4)} mm`;
 
             if (badgeEl) {
-                const selOpt = document.getElementById('iso-class')?.selectedOptions?.[0]?.text || cls;
+                const activeSelect = isHole ? holeSelect : shaftSelect;
+                const selOpt = activeSelect?.selectedOptions?.[0]?.text || cls;
                 badgeEl.innerText = selOpt;
             }
 
@@ -921,4 +969,14 @@
             if (diffEl) diffEl.innerText = `${sign}${diffPct.toFixed(2)} % (${sign}${diffCircMm} mm)`;
             if (diaEl) diaEl.innerText = `Ø${Math.round(d1)} → Ø${Math.round(d2)} mm (${rideHeightDiff >= 0 ? '+' : ''}${rideHeightDiff.toFixed(1)} mm ${currentLang === 'en' ? 'height' : 'høyde'})`;
             if (spdEl) spdEl.innerText = `${currentLang === 'en' ? 'Actual speed' : 'Reell fart'}: ${realSpeedAt80.toFixed(1)} km/h`;
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => {
+                fyllIsoToleranseMenyer();
+                beregnIso();
+            });
+        } else {
+            fyllIsoToleranseMenyer();
+            beregnIso();
         }

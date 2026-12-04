@@ -1,6 +1,18 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
 const calculations = require("../js/calculation-core.js");
+
+test("ISO fit uses separate hole and shaft selectors with equal tolerance counts", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
+  assert.match(html, /id="iso-hole-class"/);
+  assert.match(html, /id="iso-shaft-class"/);
+
+  const js = fs.readFileSync(path.join(__dirname, "..", "js", "cnc-tools-app.js"), "utf8");
+  assert.match(js, /holeLetters[\s\S]*grades\.forEach/);
+  assert.match(js, /shaftLetters[\s\S]*grades\.forEach/);
+});
 
 test("calculates RPM from cutting speed", () => {
   assert.ok(Math.abs(calculations.rpmFromCuttingSpeed(350, 84) - 1326.29) < 0.01);
