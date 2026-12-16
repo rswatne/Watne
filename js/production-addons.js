@@ -1,7 +1,7 @@
 (function() {
     function initAlleTilleggOgFiks() {
         // -------------------------------------------------------------------------
-        // 1. OPPDATER PRODUKSJON-MENY & LEGG TIL 3D-PRINT OG SVEISING
+        // 1. OPPDATER PRODUKSJON-MENY & LEGG TIL 3D-PRINT
         // -------------------------------------------------------------------------
         const navCnc = document.querySelector('#nav-cnc span');
         if (navCnc) {
@@ -13,17 +13,16 @@
         const cncHeaderTitle = document.querySelector('#cnc header h2');
         const cncHeaderSub = document.querySelector('#cnc header p');
         if (cncHeaderTitle) cncHeaderTitle.innerText = 'Produksjon & Maskinering';
-        if (cncHeaderSub) cncHeaderSub.innerText = 'CNC Skjæredata, Dreiing, 3D-Print & Sveising';
+        if (cncHeaderSub) cncHeaderSub.innerText = 'CNC Skjæredata, Dreiing & 3D-Print';
 
         document.querySelectorAll('[onclick*="switchTab(\'cnc\')"] h3').forEach(el => {
-            if (el.innerText.includes('Maskinering')) el.innerText = 'Produksjon (CNC, 3D & Sveis)';
+            if (el.innerText.includes('Maskinering')) el.innerText = 'Produksjon (CNC & 3D)';
         });
 
         const subBar = document.getElementById('cnc-subtab-bar');
         if (subBar && !document.getElementById('btn-cnc-print3d')) {
             subBar.insertAdjacentHTML('beforeend', `
                 <button onclick="switchCncTab('print3d')" id="btn-cnc-print3d" class="cnc-tab-btn px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition-all text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 snap-start">🖨️ 3D-Print & Prototype</button>
-                <button onclick="switchCncTab('welding')" id="btn-cnc-welding" class="cnc-tab-btn px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition-all text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 snap-start">🔥 Sveising & Plate</button>
             `);
         }
 
@@ -81,48 +80,6 @@
                 </div>
             </div>
 
-            <!-- CNC TAB 5: SVEISING & PLATEARBEID -->
-            <div id="ctab-welding" class="cnc-tab-content">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
-                    <div id="card-cnc-weld" class="pers-input bg-white/80 dark:bg-slate-900/60 backdrop-blur-md border border-slate-200 dark:border-slate-800 rounded-3xl p-6 lg:p-8 shadow-sm relative overflow-hidden transition-colors border-l-4 border-l-rose-500">
-                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2 flex items-center"><i data-lucide="flame" class="w-6 h-6 mr-3 text-rose-500"></i> Sveiseparametere (Rørtråd, MIG/MAG & TIG)</h3>
-                        <p class="text-sm text-slate-500 dark:text-slate-400 mb-6 border-b border-slate-200 dark:border-slate-800 pb-4 font-medium">Veiledende strømstyrke (A), spenning (V), trådmating og dekkgass.</p>
-                        <div class="grid grid-cols-2 gap-4 mb-6">
-                            <div>
-                                <label for="weld-proc" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Sveiseprosess</label>
-                                <select id="weld-proc" onchange="beregnSveising()" class="glass-input glass-input-rose">
-                                    <option value="fcaw" selected>Rørtråd / Flux-Cored (1.2 mm)</option>
-                                    <option value="mig10">MIG/MAG Solidtråd (1.0 mm)</option>
-                                    <option value="mig08">MIG/MAG Tynnplate (0.8 mm)</option>
-                                    <option value="tig">TIG Stål / Rustfritt</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label for="weld-thick" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Godstykkelse (mm)</label>
-                                <input type="number" step="0.5" min="1" max="30" id="weld-thick" value="6" oninput="beregnSveising()" class="glass-input glass-input-rose">
-                            </div>
-                        </div>
-                        <div class="bg-rose-50/80 dark:bg-rose-900/30 p-5 rounded-2xl border-l-4 border-rose-500 space-y-2.5 font-medium shadow-inner">
-                            <div class="flex justify-between items-center"><span class="text-rose-800 dark:text-rose-300 font-bold text-sm">Strøm / Spenning:</span><span class="font-mono text-xl font-extrabold text-rose-600 dark:text-rose-400 copy-val" id="weld-res-amp" role="button" tabindex="0" onclick="kopierTekst(this.innerText.trim(), 'Sveiseparameter')">210 A / 24.4 V</span></div>
-                            <div class="flex justify-between items-center border-t border-rose-200 dark:border-rose-800/50 pt-2.5"><span class="text-rose-900 dark:text-rose-200 font-bold text-sm">Trådmating & Dekkgass:</span><span class="font-mono text-base font-bold text-rose-700 dark:text-rose-300" id="weld-res-gas">~7.8 m/min · 15–18 L/min</span></div>
-                        </div>
-                    </div>
-
-                    <div id="card-cnc-bend" class="pers-input bg-white/80 dark:bg-slate-900/60 backdrop-blur-md border border-slate-200 dark:border-slate-800 rounded-3xl p-6 lg:p-8 shadow-sm relative overflow-hidden transition-colors border-l-4 border-l-indigo-500">
-                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2 flex items-center"><i data-lucide="fold-vertical" class="w-6 h-6 mr-3 text-indigo-500"></i> Plateknekking (Utbredning & V-dyse)</h3>
-                        <p class="text-sm text-slate-500 dark:text-slate-400 mb-6 border-b border-slate-200 dark:border-slate-800 pb-4 font-medium">Finn utbredt kappelengde for 90° knekk og anbefalt V-åpning i kantpresse.</p>
-                        <div class="grid grid-cols-3 gap-4 mb-6">
-                            <div><label for="bend-t" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Tykkelse t (mm)</label><input type="number" step="0.5" id="bend-t" value="4" oninput="beregnPlateknekk()" class="glass-input glass-input-indigo"></div>
-                            <div><label for="bend-a" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Flens A (mm)</label><input type="number" step="1" id="bend-a" value="100" oninput="beregnPlateknekk()" class="glass-input glass-input-indigo"></div>
-                            <div><label for="bend-b" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Flens B (mm)</label><input type="number" step="1" id="bend-b" value="100" oninput="beregnPlateknekk()" class="glass-input glass-input-indigo"></div>
-                        </div>
-                        <div class="bg-indigo-50/80 dark:bg-indigo-900/30 p-5 rounded-2xl border-l-4 border-indigo-500 space-y-2.5 font-medium shadow-inner">
-                            <div class="flex justify-between items-center"><span class="text-indigo-800 dark:text-indigo-300 font-bold text-sm">Anbefalt V-dyse (8×t):</span><span class="font-mono text-base font-bold text-indigo-700 dark:text-indigo-300" id="bend-res-vdie">V32 mm (Knekk-fradrag: −6.8 mm)</span></div>
-                            <div class="flex justify-between items-center border-t border-indigo-200 dark:border-indigo-800/50 pt-2.5"><span class="text-indigo-900 dark:text-indigo-200 font-bold text-base">Utbredt Kappelengde:</span><span class="font-mono text-xl font-extrabold text-indigo-600 dark:text-indigo-400 copy-val" id="bend-res-flat" role="button" tabindex="0" onclick="kopierTekst(this.innerText.trim(), 'Kappelengde')">193.2 mm</span></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
             `;
             const appInfo = cncSection.querySelector('.app-info');
             if (appInfo) {
@@ -254,10 +211,9 @@
             Object.assign(noToEnDict, {
                 "Produksjon": "Production",
                 "Produksjon & Maskinering": "Production & Machining",
-                "Produksjon (CNC, 3D & Sveis)": "Production (CNC, 3D & Weld)",
-                "CNC Skjæredata, Dreiing, 3D-Print & Sveising": "CNC Cutting Data, Turning, 3D Print & Welding",
+                "Produksjon (CNC & 3D)": "Production (CNC & 3D)",
+                "CNC Skjæredata, Dreiing & 3D-Print": "CNC Cutting Data, Turning & 3D Print",
                 "🖨️ 3D-Print & Prototype": "🖨️ 3D Print & Prototype",
-                "🔥 Sveising & Plate": "🔥 Welding & Sheet Metal",
                 "3D-Print Kostnad & Delekalkulator": "3D Print Cost & Part Calculator",
                 "Beregn selvkost ut fra filamentvekt, spolepris, strømpris og printtid.": "Calculate the part cost from filament weight, spool price, electricity price and print time.",
                 "Beregn selvkost ut fra filamentvekt, spolepris og printtid (Bambu Lab P2S).": "Calculate part cost from filament weight, spool price and print time.",
@@ -273,19 +229,6 @@
                 "Filamenttype": "Filament Type",
                 "Laghøyde (Min–Maks):": "Layer Height (Min–Max):",
                 "Tørking (Kammer / AMS):": "Drying (Chamber / AMS):",
-                "Sveiseparametere (Rørtråd, MIG/MAG & TIG)": "Welding Parameters (FCAW, MIG/MAG & TIG)",
-                "Veiledende strømstyrke (A), spenning (V), trådmating og dekkgass.": "Recommended current (A), voltage (V), wire feed speed and shielding gas.",
-                "Sveiseprosess": "Welding Process",
-                "Godstykkelse (mm)": "Material Thickness (mm)",
-                "Strøm / Spenning:": "Current / Voltage:",
-                "Trådmating & Dekkgass:": "Wire Speed & Shielding Gas:",
-                "Plateknekking (Utbredning & V-dyse)": "Sheet Metal Bending (Flat Length & V-Die)",
-                "Finn utbredt kappelengde for 90° knekk og anbefalt V-åpning i kantpresse.": "Find flat blank length for 90° bend and recommended V-die opening.",
-                "Tykkelse t (mm)": "Thickness t (mm)",
-                "Flens A (mm)": "Flange A (mm)",
-                "Flens B (mm)": "Flange B (mm)",
-                "Anbefalt V-dyse (8×t):": "Recommended V-Die (8×t):",
-                "Utbredt Kappelengde:": "Flat Blank Length:",
                 "Hvordan beregnes tabelltrekket?": "How is the tax table deduction calculated?",
                 "Prinsippet bak skattetrekk tabell (7100- og 8000-serien) i kalkulatoren:": "The principle behind the tax-table deduction (7100 and 8000 series) in the calculator:",
                 "Årsgrunnlag & Omregning": "Annual Basis & Conversion",
@@ -310,8 +253,6 @@
         if (typeof initIcons === 'function') initIcons();
         window.beregnChipThinning();
         beregn3DPrint();
-        beregnSveising();
-        beregnPlateknekk();
 
         // -------------------------------------------------------------------------
         // 6. DYNAMISK HURTIGSØK-INDEKS (OPPDATERER SELVE CONST-ARRAYEN DIREKTE)
@@ -447,47 +388,6 @@
         if (dryEl) dryEl.innerText = dryMap[mat] || '55 °C i 8 timer';
     };
 
-    window.beregnSveising = function() {
-        const proc = document.getElementById('weld-proc')?.value || 'fcaw';
-        const t = parseFloat(document.getElementById('weld-thick')?.value) || 6;
-        let amp = Math.round(t * 35);
-        let volt = (16 + t * 1.4).toFixed(1);
-        let gas = `~${(t * 1.3).toFixed(1)} m/min · 15–18 L/min`;
-
-        if (proc === 'mig10') {
-            amp = Math.round(t * 33);
-            volt = (15.5 + t * 1.2).toFixed(1);
-            gas = `~${(t * 1.2).toFixed(1)} m/min · 12–15 L/min Mison 18`;
-        } else if (proc === 'mig08') {
-            amp = Math.round(t * 30);
-            volt = (14.5 + t * 1.1).toFixed(1);
-            gas = `~${(t * 1.5).toFixed(1)} m/min · 10–12 L/min Mison 18`;
-        } else if (proc === 'tig') {
-            amp = Math.round(t * 32);
-            volt = '11–14';
-            gas = '8–10 L/min Ren Argon (99.99%)';
-        }
-
-        const ampEl = document.getElementById('weld-res-amp');
-        const gasEl = document.getElementById('weld-res-gas');
-        if (ampEl) ampEl.innerText = `${amp} A / ${volt} V`;
-        if (gasEl) gasEl.innerText = gas;
-    };
-
-    window.beregnPlateknekk = function() {
-        const t = parseFloat(document.getElementById('bend-t')?.value) || 4;
-        const a = parseFloat(document.getElementById('bend-a')?.value) || 100;
-        const b = parseFloat(document.getElementById('bend-b')?.value) || 100;
-        const vDie = Math.round(t * 8);
-        const bd = 1.7 * t;
-        const flat = (a + b) - bd;
-
-        const vEl = document.getElementById('bend-res-vdie');
-        const fEl = document.getElementById('bend-res-flat');
-        if (vEl) vEl.innerText = `V${vDie} mm (Knekk-fradrag: −${bd.toFixed(1)} mm)`;
-        if (fEl) fEl.innerText = `${flat.toFixed(1)} mm`;
-    };
-
     window.oppdaterPcdAlt = function() {
         const diaEl = document.getElementById('pcd-dia');
         const numEl = document.getElementById('pcd-num');
@@ -555,7 +455,7 @@
             if (mainTab === 'salary' && ['oversikt', 'vakter', 'innstillinger', 'sammenlign'].includes(subTab)) {
                 switchSalaryTab(subTab, false);
             }
-            if (mainTab === 'cnc' && ['milling', 'turning', 'print3d', 'welding'].includes(subTab)) {
+            if (mainTab === 'cnc' && ['milling', 'turning', 'print3d'].includes(subTab)) {
                 switchCncTab(subTab, false);
             }
             if (mainTab === 'tools' && ['data', 'threads', 'fits', 'weight', 'math', 'conv'].includes(subTab)) {

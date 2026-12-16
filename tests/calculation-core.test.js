@@ -60,6 +60,14 @@ test("ISO 286 uses fine size steps and special hole deviations", () => {
   assert.equal(beregn("K7", 40), "+7 / -18 µm (IT=25 µm)");
 });
 
+test("CNC add-ons omit welding and sheet bending while retaining plate weight", () => {
+  const addons = fs.readFileSync(path.join(__dirname, "..", "js", "production-addons.js"), "utf8");
+  const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
+  assert.match(addons, /ctab-print3d/);
+  assert.doesNotMatch(addons, /welding|weld|Sveising|Plateknekking|beregnPlateknekk/);
+  assert.match(html, /<option value="plate">Plate \/ Firkant<\/option>/);
+});
+
 test("calculates RPM from cutting speed", () => {
   assert.ok(Math.abs(calculations.rpmFromCuttingSpeed(350, 84) - 1326.29) < 0.01);
 });
