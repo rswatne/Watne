@@ -2,6 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
+const vm = require("node:vm");
 const calculations = require("../js/calculation-core.js");
 
 test("ISO fit uses separate hole and shaft selectors with equal tolerance counts", () => {
@@ -12,6 +13,51 @@ test("ISO fit uses separate hole and shaft selectors with equal tolerance counts
   const js = fs.readFileSync(path.join(__dirname, "..", "js", "cnc-tools-app.js"), "utf8");
   assert.match(js, /holeLetters[\s\S]*grades\.forEach/);
   assert.match(js, /shaftLetters[\s\S]*grades\.forEach/);
+});
+
+test("ISO 286 uses fine size steps and special hole deviations", () => {
+  const source = fs.readFileSync(path.join(__dirname, "..", "js", "cnc-tools-app.js"), "utf8");
+  const start = source.indexOf("        const isoSteps =");
+  const end = source.indexOf("        function byttVektForm()", start);
+  assert.notEqual(start, -1);
+  assert.notEqual(end, -1);
+
+  function beregn(klasse, diameter) {
+    const elements = new Map();
+    const context = {
+      document: {
+        getElementById(id) {
+          if (!elements.has(id)) elements.set(id, { value: "", innerText: "" });
+          return elements.get(id);
+        }
+      }
+    };
+    elements.set("iso-dia", { value: String(diameter), innerText: "" });
+    vm.runInNewContext(
+      `${source.slice(start, end)}\nglobalThis.testBeregnIso = beregnIso;`,
+      context
+    );
+    context.testBeregnIso(klasse);
+    return elements.get("iso-res").innerText;
+  }
+
+  assert.equal(beregn("c6", 40), "-120 / -136 µm (IT=16 µm)");
+  assert.equal(beregn("c6", 40.001), "-130 / -146 µm (IT=16 µm)");
+  assert.equal(beregn("C6", 40), "+136 / +120 µm (IT=16 µm)");
+  assert.equal(beregn("D10", 100), "+260 / +120 µm (IT=140 µm)");
+  assert.equal(beregn("E10", 100), "+212 / +72 µm (IT=140 µm)");
+  assert.equal(beregn("r6", 65), "+60 / +41 µm (IT=19 µm)");
+  assert.equal(beregn("r6", 65.001), "+62 / +43 µm (IT=19 µm)");
+  assert.equal(beregn("s6", 65), "+72 / +53 µm (IT=19 µm)");
+  assert.equal(beregn("s6", 65.001), "+78 / +59 µm (IT=19 µm)");
+  assert.equal(beregn("M7", 40), "0 / -25 µm (IT=25 µm)");
+  assert.equal(beregn("N7", 40), "-8 / -33 µm (IT=25 µm)");
+  assert.equal(beregn("P7", 40), "-17 / -42 µm (IT=25 µm)");
+  assert.equal(beregn("R7", 65), "-30 / -60 µm (IT=30 µm)");
+  assert.equal(beregn("R7", 65.001), "-32 / -62 µm (IT=30 µm)");
+  assert.equal(beregn("S7", 65), "-42 / -72 µm (IT=30 µm)");
+  assert.equal(beregn("S7", 65.001), "-48 / -78 µm (IT=30 µm)");
+  assert.equal(beregn("K7", 40), "+7 / -18 µm (IT=25 µm)");
 });
 
 test("calculates RPM from cutting speed", () => {

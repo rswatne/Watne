@@ -306,6 +306,8 @@
             document.getElementById('ttol-res-minor').innerText = `${basicMinorDia.toFixed(3)} mm`;
         }
         const isoSteps = [3, 6, 10, 18, 30, 50, 80, 120, 180, 250, 315, 400, 500];
+        const isoFineSteps = [3, 6, 10, 14, 18, 24, 30, 40, 50, 65, 80, 100, 120, 140, 160, 180, 200, 225, 250, 280, 315, 355, 400, 450, 500];
+        const isoITDelta7 = [0, 4, 6, 7, 8, 9, 11, 13, 15, 17, 20, 21, 23];
         const isoIT = {
             5:  [4, 5, 6, 8, 9, 11, 13, 15, 18, 20, 23, 25, 27],
             6:  [6, 8, 9, 11, 13, 16, 19, 22, 25, 29, 32, 36, 40],
@@ -316,8 +318,7 @@
             11: [60, 75, 90, 110, 130, 160, 190, 220, 250, 290, 320, 360, 400]
         };
         const isoShaftDev = {
-            // Øvre avvik (es) for akslinger a-h i µm
-            c: { type: 'es', vals: [-60, -70, -80, -95, -110, -125, -145, -170, -200, -230, -260, -290, -320] },
+            // Øvre avvik (es) for akslinger d-h i µm
             d: { type: 'es', vals: [-20, -30, -40, -50, -65, -80, -100, -120, -145, -170, -190, -210, -230] },
             e: { type: 'es', vals: [-14, -20, -25, -32, -40, -50, -60, -72, -85, -100, -110, -125, -135] },
             f: { type: 'es', vals: [-6, -10, -13, -16, -20, -25, -30, -36, -43, -50, -56, -62, -68] },
@@ -328,14 +329,16 @@
             m: { type: 'ei', vals: [2, 4, 6, 7, 8, 9, 11, 13, 15, 17, 20, 21, 23] },
             n: { type: 'ei', vals: [4, 8, 10, 12, 15, 17, 20, 23, 27, 31, 34, 37, 40] },
             p: { type: 'ei', vals: [6, 12, 15, 18, 22, 26, 32, 37, 43, 50, 56, 62, 68] },
-            r: { type: 'ei', vals: [10, 15, 19, 23, 28, 34, 41, 48, 55, 63, 75, 87, 98] },
-            s: { type: 'ei', vals: [14, 19, 23, 28, 35, 43, 53, 71, 92, 122, 150, 180, 210] }
+        };
+        const isoShaftFineDev = {
+            c: { type: 'es', vals: [-60, -70, -80, -95, -95, -110, -110, -120, -130, -140, -150, -170, -180, -200, -210, -230, -240, -260, -280, -300, -330, -360, -400, -440, -480] },
+            r: { type: 'ei', vals: [10, 15, 19, 23, 23, 28, 28, 34, 34, 41, 43, 51, 54, 63, 65, 68, 77, 80, 84, 94, 98, 108, 114, 126, 132] },
+            s: { type: 'ei', vals: [14, 19, 23, 28, 28, 35, 35, 43, 43, 53, 59, 71, 79, 92, 100, 108, 122, 130, 140, 158, 170, 190, 208, 232, 252] }
         };
 
         const isoHoleDev = {
-            C: { type: 'EI', vals: [-60, -70, -80, -95, -110, -125, -145, -170, -200, -230, -260, -290, -320] },
-            D: { type: 'EI', vals: [-20, -30, -40, -50, -65, -80, -100, -120, -145, -170, -190, -210, -230] },
-            E: { type: 'EI', vals: [-14, -20, -25, -32, -40, -50, -60, -72, -85, -100, -110, -125, -135] },
+            D: { type: 'EI', vals: [20, 30, 40, 50, 65, 80, 100, 120, 145, 170, 190, 210, 230] },
+            E: { type: 'EI', vals: [14, 20, 25, 32, 40, 50, 60, 72, 85, 100, 110, 125, 135] },
             // Nedre avvik (EI) for hull F-H i µm
             F: { type: 'EI', vals: [6, 10, 13, 16, 20, 25, 30, 36, 43, 50, 56, 62, 68] },
             G: { type: 'EI', vals: [2, 4, 5, 6, 7, 9, 10, 12, 14, 15, 17, 18, 20] },
@@ -344,9 +347,6 @@
             K: { type: 'ES', vals: [0, 3, 5, 6, 6, 7, 9, 10, 12, 13, 16, 17, 18] },
             M: { type: 'ES', vals: [-2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
             N: { type: 'ES', vals: [-4, -4, -4, -5, -7, -8, -9, -10, -12, -14, -14, -16, -17] },
-            P: { type: 'ES', vals: [-6, -9, -11, -14, -17, -21, -24, -28, -33, -36, -41, -45, -51] },
-            R: { type: 'ES', vals: [-10, -15, -19, -23, -28, -34, -41, -48, -55, -63, -75, -87, -98] },
-            S: { type: 'ES', vals: [-14, -19, -23, -28, -35, -43, -53, -71, -92, -122, -150, -180, -210] }
         };
 
         function fyllIsoToleranseMenyer() {
@@ -405,24 +405,38 @@
                     ? shaftSelect?.value || 'h6'
                     : holeSelect?.value || 'H7');
 
-            let stepIdx = isoSteps.findIndex(limit => d <= limit);
-            if (stepIdx === -1) stepIdx = isoSteps.length - 1;
-
             const match = cls.match(/^([A-Za-z]+)(\d+)$/);
             if (!match) return;
             const letter = match[1];
             const grade = parseInt(match[2]);
+            const isHole = letter === letter.toUpperCase();
+
+            let stepIdx = isoSteps.findIndex(limit => d <= limit);
+            if (stepIdx === -1) stepIdx = isoSteps.length - 1;
+            const usesFineSteps = (letter === 'C' && isHole) ||
+                (!isHole && Object.prototype.hasOwnProperty.call(isoShaftFineDev, letter)) ||
+                (isHole && ['R', 'S'].includes(letter));
+            const deviationStepIdx = (usesFineSteps ? isoFineSteps : isoSteps).findIndex(limit => d <= limit);
+
             const itVal = (isoIT[grade] || isoIT[7])[stepIdx];
 
-            const isHole = letter === letter.toUpperCase();
             let upperUm = 0, lowerUm = 0;
 
             if (letter.toUpperCase() === 'JS') {
                 upperUm = itVal / 2;
                 lowerUm = -itVal / 2;
+            } else if (isHole && letter === 'C') {
+                lowerUm = -isoShaftFineDev.c.vals[deviationStepIdx];
+                upperUm = lowerUm + itVal;
+            } else if (isHole && ['P', 'R', 'S'].includes(letter)) {
+                const shaftLetter = letter.toLowerCase();
+                const shaftData = isoShaftFineDev[shaftLetter] || isoShaftDev[shaftLetter];
+                const shaftDeviation = shaftData.vals[deviationStepIdx];
+                upperUm = -shaftDeviation + isoITDelta7[stepIdx];
+                lowerUm = upperUm - itVal;
             } else if (isHole) {
                 const hData = isoHoleDev[letter] || isoHoleDev.H;
-                const dev = hData.vals[stepIdx];
+                const dev = hData.vals[deviationStepIdx];
                 if (hData.type === 'EI') {
                     lowerUm = dev;
                     upperUm = dev + itVal;
@@ -431,8 +445,8 @@
                     lowerUm = dev - itVal;
                 }
             } else {
-                const sData = isoShaftDev[letter] || isoShaftDev.h;
-                const dev = sData.vals[stepIdx];
+                const sData = isoShaftFineDev[letter] || isoShaftDev[letter] || isoShaftDev.h;
+                const dev = sData.vals[deviationStepIdx];
                 if (sData.type === 'es') {
                     upperUm = dev;
                     lowerUm = dev - itVal;
