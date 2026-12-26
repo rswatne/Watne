@@ -92,14 +92,17 @@ function checkHtml(file) {
     ["manifest link", /<link\b[^>]*\brel=["']manifest["'][^>]*\bhref=["']\/manifest\.json["']/i]
   ];
 
+  // 404-siden vises på vilkårlige adresser og skal derfor ikke ha canonical
+  const isNotFoundPage = relative === "404.html";
   for (const [label, pattern] of required) {
+    if (isNotFoundPage && label === "canonical URL") continue;
     if (!pattern.test(html)) errors.push(`${relative}: missing or invalid ${label}`);
   }
 
   checkFormFieldLabels(html, relative);
 
   const canonicalCount = [...html.matchAll(/<link\b[^>]*\brel=["']canonical["']/gi)].length;
-  if (canonicalCount !== 1) errors.push(`${relative}: expected one canonical link, found ${canonicalCount}`);
+  if (!isNotFoundPage && canonicalCount !== 1) errors.push(`${relative}: expected one canonical link, found ${canonicalCount}`);
 
   for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)) {
     const attributes = match[1];

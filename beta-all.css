@@ -2328,7 +2328,7 @@ body[data-layout="hyper"] .tab-content :is(input, select, textarea, .glass-input
 
 body[data-layout="hyper"] .tab-content [class*="text-brand-"],
 body[data-layout="hyper"] .tab-content [class*="text-amber-"] {
-    color: #657f00 !important;
+    color: #526700 !important;
 }
 
 html.dark body[data-layout="hyper"] .tab-content [class*="text-brand-"],
@@ -2425,6 +2425,8 @@ body.beta-workspace {
     --portal-muted: #676a68;
     --portal-rule: #cfcec7;
     --portal-red: #fa4f32;
+    --portal-red-text: #b83420;
+    --portal-red-fill: #c83d27;
     --portal-yellow: #f7d64b;
     --portal-blue: #3c61f4;
     --portal-surface: #fffefa;
@@ -2438,6 +2440,7 @@ html.dark body.beta-workspace {
     --portal-ink: #f3f2ed;
     --portal-muted: #b7b7b1;
     --portal-rule: #424342;
+    --portal-red-text: #ff8068;
     --portal-surface: #202222;
 }
 
@@ -2618,6 +2621,11 @@ body.beta-workspace > main {
     font: 700 0.68rem/1.35 "JetBrains Mono", monospace;
 }
 
+/* Må slå den generelle overskriftsfargen i .tab-content */
+body[data-layout="hyper"] #dashboard .portal-hero h1 {
+    color: #fffefa !important;
+}
+
 .portal-hero h1 {
     margin: 0;
     color: #fffefa !important;
@@ -2708,7 +2716,7 @@ body.beta-workspace > main {
 
 .portal-section-kicker {
     margin-bottom: 0.35rem;
-    color: var(--portal-red);
+    color: var(--portal-red-text);
 }
 
 .portal-section-head h2,
@@ -2767,7 +2775,7 @@ body.beta-workspace > main {
 }
 
 .portal-path-number {
-    color: var(--portal-red);
+    color: var(--portal-red-text);
     font: 600 0.68rem "JetBrains Mono", monospace;
 }
 
@@ -2796,7 +2804,7 @@ body.beta-workspace > main {
     grid-column: 3;
     grid-row: 3;
     align-self: end;
-    color: var(--portal-red);
+    color: var(--portal-red-text);
 }
 
 .portal-live-heading {
@@ -2867,7 +2875,7 @@ body.beta-workspace > main {
 }
 
 #tool-directory li a:hover {
-    color: var(--portal-red) !important;
+    color: var(--portal-red-text) !important;
 }
 
 body[data-layout="hyper"] .tab-content:not(#dashboard) {
@@ -2904,16 +2912,16 @@ body[data-layout="hyper"] .tab-content:not(#dashboard) :is(input, select, textar
     box-shadow: 0 0 0 3px rgb(60 97 244 / 18%) !important;
 }
 
-body[data-layout="hyper"] .tab-content:not(#dashboard) button:is([class~="bg-brand-500"], [class~="bg-emerald-500"], [class~="bg-blue-500"], [class~="bg-teal-500"], [class~="bg-violet-500"], [class~="bg-sky-500"], [class~="bg-indigo-500"]) {
+body[data-layout="hyper"] .tab-content:not(#dashboard) button:is([class~="bg-brand-500"], [class~="bg-emerald-500"], [class~="bg-blue-500"], [class~="bg-teal-500"], [class~="bg-violet-500"], [class~="bg-sky-500"], [class~="bg-indigo-500"], [class~="bg-lime-500"]) {
     color: #fffefa !important;
-    background: var(--portal-red) !important;
-    border-color: var(--portal-red) !important;
+    background: var(--portal-red-fill) !important;
+    border-color: var(--portal-red-fill) !important;
     border-radius: 0.2rem !important;
     box-shadow: none !important;
 }
 
 body[data-layout="hyper"] .tab-content:not(#dashboard) :is([class*="text-brand-"], [class*="text-amber-"]) {
-    color: var(--portal-red) !important;
+    color: var(--portal-red-text) !important;
 }
 
 html.dark body[data-layout="hyper"] .tab-content:not(#dashboard) {
@@ -3203,4 +3211,21 @@ html.dark body[data-layout="hyper"] .tab-content:not(#dashboard) {
     html:not(.dark) body.beta-workspace .mobile-more-divider {
         background: #d8ddd5;
     }
+}
+
+/* Lesbar grå og rød tekst (minst 4,5:1) */
+html:not(.dark) body[data-layout="hyper"] .tab-content :is([class~="text-slate-400"], [class~="text-slate-500"]) {
+    color: #596373;
+}
+
+html.dark body[data-layout="hyper"] .tab-content :is([class~="text-slate-500"], [class~="dark:text-slate-500"]):not([class~="dark:text-slate-400"], [class~="dark:text-slate-300"]) {
+    color: #9aa5b5;
+}
+
+html:not(.dark) body[data-layout="hyper"] .tab-content :is([class~="text-rose-500"], [class~="text-rose-600"]) {
+    color: #be123c;
+}
+
+html.dark body[data-layout="hyper"] .tab-content [class~="text-rose-500"] {
+    color: #fb7185;
 }

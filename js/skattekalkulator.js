@@ -6,25 +6,9 @@
 
     const STORAGE_KEY = 'lonn_skattekalkulator_v1';
 
-    // Satser for inntektsåret 2026 (kilde: skatteetaten.no/satser). Alle kan overstyres i panelet «Satser».
-    const SATSER = {
-        aar: 2026,
-        alminnelig: 22,
-        personfradrag: 114540,
-        minstePct: 46,
-        minsteMaks: 95700,
-        trygdePct: 7.6,
-        trygdeGrense: 99650,
-        fagforeningMaks: 8700,
-        oppjustering: 1,
-        trinn: [
-            { fra: 226100, pct: 1.7 },
-            { fra: 318300, pct: 4.0 },
-            { fra: 725050, pct: 13.7 },
-            { fra: 980100, pct: 16.8 },
-            { fra: 1467200, pct: 17.8 }
-        ]
-    };
+    // Satsene ligger i tax-rates.js. Alle kan overstyres i panelet «Satser».
+    const iAar = new Date().getFullYear();
+    let SATSER = WatneTaxRates.forYear(iAar);
 
     const nf = new Intl.NumberFormat('nb-NO', { maximumFractionDigits: 0 });
     const kr = n => (n < 0 ? '− ' : '') + nf.format(Math.abs(Math.round(n))) + ' kr';
@@ -123,8 +107,10 @@
     root.innerHTML = `
         <div class="space-y-6">
             <div class="${card}">
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-1 flex items-center">🧾 Skattekalkulator ${SATSER.aar}</h3>
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-1 flex items-center">🧾 Skattekalkulator <span data-sk-aar class="ml-2">${SATSER.aar}</span></h3>
                 <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">Veiledende beregning for lønnsinntekt i skatteklasse 1. Bruk skattekortet og skattemeldingen som fasit.</p>
+                <div class="mb-3 max-w-xs"><label for="sk-aar" class="${label}">Inntektsår</label><select id="sk-aar" class="${input}">${WatneTaxRates.years.map(y => `<option value="${y}"${y === SATSER.aar ? ' selected' : ''}>${y}</option>`).join('')}</select></div>
+                <p id="sk-aar-varsel" role="status" class="text-sm font-bold text-rose-700 dark:text-rose-400 mb-3" hidden></p>
                 <div class="rounded-xl border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-900/20 p-3 mb-5 text-xs text-amber-900 dark:text-amber-200">
                     <strong>Usikkert estimat:</strong> Dette er en forenklet beregning, ikke et vedtak eller en garanti for skattetrekk eller skatteoppgjør. Kontroller opplysninger og skattekort hos
                     <a href="https://www.skatteetaten.no/person/skatt/skattekort/" target="_blank" rel="noopener noreferrer" class="underline font-bold">Skatteetaten</a>.
@@ -196,8 +182,8 @@
             </div>
 
             <details class="${card}">
-                <summary class="cursor-pointer font-bold text-slate-900 dark:text-white">⚙️ Satser ${SATSER.aar} (kan overstyres)</summary>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 mb-4">Standardverdiene nedenfor er ment for inntektsåret ${SATSER.aar}, kan overstyres og er ikke automatisk oppdatert fra Skatteetaten. Kalkulatoren er en forenklet årsberegning for lønnsinntekt i skatteklasse 1. Kildelenke og merknad sist kontrollert 27. oktober 2026. Kontroller gjeldende satser, fradrag og skattekort hos <a href="https://www.skatteetaten.no/satser/" target="_blank" rel="noopener noreferrer" class="underline font-bold">Skatteetaten</a> før du bruker resultatet.</p>
+                <summary class="cursor-pointer font-bold text-slate-900 dark:text-white">⚙️ Satser <span data-sk-aar>${SATSER.aar}</span> (kan overstyres)</summary>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 mb-4">Standardverdiene nedenfor er ment for inntektsåret <span data-sk-aar>${SATSER.aar}</span>, kan overstyres og er ikke automatisk oppdatert fra Skatteetaten. Kalkulatoren er en forenklet årsberegning for lønnsinntekt i skatteklasse 1. Kildelenke og merknad sist kontrollert 26. desember 2026. <span id="sk-satsmerknad"></span> Kontroller gjeldende satser, fradrag og skattekort hos <a href="https://www.skatteetaten.no/satser/" target="_blank" rel="noopener noreferrer" class="underline font-bold">Skatteetaten</a> før du bruker resultatet.</p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-4">
                     ${field('sk-s-alm', 'Skatt på alminnelig inntekt (%)', SATSER.alminnelig, '0.1')}
                     ${field('sk-s-person', 'Personfradrag (kr)', SATSER.personfradrag, '10')}
@@ -514,7 +500,7 @@
 
     function lagre() {
         try {
-            const verdier = {};
+            const verdier = { satsaar: SATSER.aar };
             root.querySelectorAll('[data-sk]').forEach(el => { if (el.id) verdier[el.id] = el.value; });
             localStorage.setItem(STORAGE_KEY, JSON.stringify(verdier));
         } catch (e) {}
@@ -523,8 +509,34 @@
     function last() {
         try {
             const lagret = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-            Object.keys(lagret).forEach(id => { const el = $(id); if (el) el.value = lagret[id]; });
+            // Lagrede satser gjelder bare året de ble lagret for (eldre lagringer uten år er fra 2026)
+            const sammeAar = (lagret.satsaar || 2026) === SATSER.aar;
+            Object.keys(lagret).forEach(id => {
+                if (!sammeAar && /^sk-(s|t\d+)-/.test(id)) return;
+                const el = $(id);
+                if (el) el.value = lagret[id];
+            });
         } catch (e) {}
+    }
+
+    function fyllSatser() {
+        const standard = {
+            'sk-s-alm': SATSER.alminnelig, 'sk-s-person': SATSER.personfradrag, 'sk-s-minste-pct': SATSER.minstePct,
+            'sk-s-minste-maks': SATSER.minsteMaks, 'sk-s-trygd': SATSER.trygdePct, 'sk-s-trygd-grense': SATSER.trygdeGrense,
+            'sk-s-fagf-maks': SATSER.fagforeningMaks, 'sk-s-opp': SATSER.oppjustering
+        };
+        SATSER.trinn.forEach((t, i) => { standard['sk-t' + i + '-fra'] = t.fra; standard['sk-t' + i + '-pct'] = t.pct; });
+        Object.keys(standard).forEach(id => { $(id).value = standard[id]; });
+    }
+
+    function visSatsaar() {
+        root.querySelectorAll('[data-sk-aar]').forEach(el => { el.textContent = SATSER.aar; });
+        $('sk-satsmerknad').textContent = SATSER.merknad || '';
+        const varsel = $('sk-aar-varsel');
+        varsel.hidden = SATSER.aar === iAar;
+        varsel.textContent = WatneTaxRates.years.includes(iAar)
+            ? `Du regner med satser for ${SATSER.aar}, ikke for ${iAar}.`
+            : `⚠️ Satsene for ${iAar} er ikke lagt inn. Kalkulatoren bruker ${SATSER.aar}-satser. Du kan endre dem under «Satser».`;
     }
 
     function visDel(del) {
@@ -586,6 +598,13 @@
         oppdaterUtsatt();
     });
     root.addEventListener('change', event => {
+        if (event.target.id === 'sk-aar') {
+            SATSER = WatneTaxRates.forYear(event.target.value);
+            fyllSatser();
+            visSatsaar();
+            lagre();
+            return oppdater();
+        }
         if (!event.target.matches('[data-sk]')) return;
         lagre();
         oppdater();
@@ -618,11 +637,7 @@
             oppdater();
             visToast('Hentet fagforeningskontingent for hele året (' + kr(aar / 12) + ' per måned i snitt)');
         } else if (handling === 'reset-satser') {
-            const standard = {
-                'sk-s-alm': SATSER.alminnelig, 'sk-s-person': SATSER.personfradrag, 'sk-s-minste-pct': SATSER.minstePct,
-                'sk-s-minste-maks': SATSER.minsteMaks, 'sk-s-trygd': SATSER.trygdePct,                 'sk-s-trygd-grense': SATSER.trygdeGrense, 'sk-s-fagf-maks': SATSER.fagforeningMaks, 'sk-s-opp': SATSER.oppjustering };
-            SATSER.trinn.forEach((t, i) => { standard['sk-t' + i + '-fra'] = t.fra; standard['sk-t' + i + '-pct'] = t.pct; });
-            Object.keys(standard).forEach(id => { $(id).value = standard[id]; });
+            fyllSatser();
             lagre();
             oppdater();
         } else if (handling === 'bruk-pct') {
@@ -646,6 +661,7 @@
     $('btn-sal-skatt')?.addEventListener('click', oppdater);
 
     last();
+    visSatsaar();
     oppdater();
     $('sk-fordeling') && last();
     let del = 'netto';

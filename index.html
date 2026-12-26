@@ -38,9 +38,10 @@
     <script defer src="/assets/lucide.min.js"></script>
 
     <link href="./style.css?v=20261104-garden" rel="stylesheet">
-    <link href="./beta-all.css?v=6" rel="stylesheet">
+    <link href="./beta-all.css?v=7" rel="stylesheet">
     <script defer src="./js/pdfjs-loader.js?v=1"></script>
     <script defer src="./js/calculation-core.js?v=2"></script>
+    <script defer src="./js/tax-rates.js?v=1"></script>
     <script defer src="./js/pwa-install.js?v=1"></script>
     <script defer src="./js/pwa.js?v=1"></script>
 
@@ -792,6 +793,7 @@
                                         <span id="skatt-tittel" class="font-bold">Totalt skattetrekk</span>
                                         <span id="vis-skattetrekk" class="font-mono font-bold">− 0,00 kr</span>
                                     </div>
+                                    <p id="skatt-satsaar" class="text-xs text-slate-600 dark:text-slate-400" hidden></p>
                                     
                                     <div class="line-row strong pt-2">
                                         <span class="text-brand-600 dark:text-brand-400 text-lg">Netto Utbetalt</span>
@@ -2510,7 +2512,7 @@
 
     <!-- MAIN JAVASCRIPT -->
     <script defer src="./js/app-shell.js?v=3"></script>
-    <script defer src="./js/salary-app.js?v=1"></script>
+    <script defer src="./js/salary-app.js?v=2"></script>
     <script defer src="./js/cnc-tools-app.js?v=1"></script>
     <script defer src="./js/app.js?v=20261201-split-modules"></script>
     <script defer src="./js/manual-library.js?v=20261201-local-pdfjs"></script>
@@ -2518,7 +2520,7 @@
     <script defer src="./js/amount-planner.js?v=20261020-lazy-tab-calculations"></script>
     <script defer src="./js/datetime-tools.js?v=20261201-tested-date-core"></script>
     <script defer src="./js/garden-tools.js?v=1"></script>
-    <script defer src="./js/skattekalkulator.js?v=10"></script>
+    <script defer src="./js/skattekalkulator.js?v=11"></script>
     <script defer src="./js/lonn-faktabokser.js?v=1"></script>
     <script defer src="./js/personal-finance.js?v=20261201-tested-loan-payment"></script>
     <script defer src="./js/salary-comparison.js?v=20261201-local-pdfjs"></script>

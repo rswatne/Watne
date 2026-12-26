@@ -2,5 +2,5 @@
   "name": "watne",
   "compatibility_date": "2025-01-01",
   "build": { "command": "npm run build:dist" },
-  "assets": { "directory": "./dist" }
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
 }

@@ -4,6 +4,7 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const dist = path.join(root, "dist");
 const expectedAssets = [
+  "404.html",
   "manifest.json",
   "sw.js",
   "fonts.css",
