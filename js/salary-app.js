@@ -278,7 +278,7 @@
             document.body.appendChild(link); link.click(); document.body.removeChild(link);
         }
 
-        function beregnUniversellTabellskatt(bruttoMnd, tabellNummerStr) {
+        function beregnUniversellTabellskatt(bruttoMnd, tabellNummerStr, satser) {
             if (bruttoMnd <= 0) return 0;
             const grunnlagMnd = Math.floor(bruttoMnd / 100) * 100;
             const aarsLonn = grunnlagMnd * 12;
@@ -290,21 +290,20 @@
             else if (tabellNr >= 7100 && tabellNr < 7200) aarligTabellFradrag = (tabellNr - 7100) * 4000;
             else if (tabellNr >= 7200 && tabellNr < 7300) aarligTabellFradrag = -((tabellNr - 7200) * 4000);
 
-            let trygdeavgift = aarsLonn > 99650 ? Math.min(aarsLonn * 0.076, (aarsLonn - 99650) * 0.25) : 0;
-            const minsteFradrag = Math.min(aarsLonn * 0.46, 95700);
-            const personFradrag = 114540;
-            const alminneligInntekt = Math.max(0, aarsLonn - minsteFradrag - personFradrag - aarligTabellFradrag);
-            const fellesskatt = alminneligInntekt * 0.22;
-
-            let trinnskatt = 0;
-            if (aarsLonn > 226100)  trinnskatt += (Math.min(aarsLonn, 318300) - 226100) * 0.017;
-            if (aarsLonn > 318300)  trinnskatt += (Math.min(aarsLonn, 725050) - 318300) * 0.040;
-            if (aarsLonn > 725050)  trinnskatt += (Math.min(aarsLonn, 980100) - 725050) * 0.137;
-            if (aarsLonn > 980100)  trinnskatt += (Math.min(aarsLonn, 1467200) - 980100) * 0.168;
-            if (aarsLonn > 1467200) trinnskatt += (aarsLonn - 1467200) * 0.178;
-
-            const aarsSkatt = trygdeavgift + fellesskatt + trinnskatt;
+            const aarsSkatt = WatneTaxRates.annualTax(aarsLonn, satser, aarligTabellFradrag);
             return Math.max(0, Math.round(aarsSkatt / 10.5));
+        }
+
+        // Forteller hvilket års satser som brukes, og varsler når vi mangler satser for året
+        function visSkattesatsAar(onsketAar, bruktAar, tabelltrekk) {
+            const el = document.getElementById('skatt-satsaar');
+            if (!el) return;
+            el.hidden = !tabelltrekk; // Prosenttrekk bruker ikke årets satser
+            const mangler = onsketAar !== bruktAar;
+            el.innerText = currentLang === 'en'
+                ? (mangler ? `⚠️ No tax rates for ${onsketAar} yet. Using ${bruktAar} rates, so the tax is uncertain.` : `Tax rates for ${bruktAar}`)
+                : (mangler ? `⚠️ Mangler skattesatser for ${onsketAar}. Bruker ${bruktAar}-satser, så skatten er usikker.` : `Skattesatser for ${bruktAar}`);
+            el.classList.toggle('font-bold', mangler);
         }
 
         function oppdaterHalvSkattOversikt(aktiv) {
@@ -451,19 +450,22 @@
             const ekstraSkattType = document.getElementById('ekstra-skatt-type')?.value || 'belop';
             const ekstraSkattVerdi = Math.max(0, parseFloat(document.getElementById('ekstra-skatt-verdi')?.value) || 0);
 
-            const fagforeningFradragMnd = Math.min(unionKr, 725); // 8 700 kr per år (2026)
+            const skatteaar = WatneTaxRates.payoutYear(year, month);
+            const satser = WatneTaxRates.forYear(skatteaar);
+            visSkattesatsAar(skatteaar, satser.aar, skattType !== 'prosent');
+            const fagforeningFradragMnd = Math.min(unionKr, satser.fagforeningMaks / 12);
             let skattKr = 0;
             if (skattType === 'tabell') {
                 const fastSkattegrunnlag = Math.max(0, fastBruttoEtterFerie - fagforeningFradragMnd);
-                const skattFast = beregnUniversellTabellskatt(fastSkattegrunnlag, tabellValg);
+                const skattFast = beregnUniversellTabellskatt(fastSkattegrunnlag, tabellValg, satser);
                 const skattOvertid = sumVaktBrutto * (overtidSkattPct / 100);
                 skattKr = Math.round((halvtSkattetrekk ? skattFast / 2 : skattFast) + skattOvertid);
                 document.getElementById('skatt-tittel').innerText = `Skatt (Tabell${halvtSkattetrekk ? ' 50%' : ''} + ${overtidSkattPct}% OT)`;
             } else if (skattType === 'tabell_alt') {
                 const samletSkattegrunnlag = Math.max(0, totalBrutto - fagforeningFradragMnd);
-                const samletTabelltrekk = beregnUniversellTabellskatt(samletSkattegrunnlag, tabellValg);
+                const samletTabelltrekk = beregnUniversellTabellskatt(samletSkattegrunnlag, tabellValg, satser);
                 const fastSkattegrunnlag = Math.max(0, fastBruttoEtterFerie - fagforeningFradragMnd);
-                const fastTabelltrekk = beregnUniversellTabellskatt(fastSkattegrunnlag, tabellValg);
+                const fastTabelltrekk = beregnUniversellTabellskatt(fastSkattegrunnlag, tabellValg, satser);
                 skattKr = halvtSkattetrekk
                     ? Math.round(Math.max(0, samletTabelltrekk - fastTabelltrekk / 2))
                     : samletTabelltrekk;
@@ -1320,7 +1322,7 @@
                     if (String(parsed.timelonn) === '316.5') parsed.timelonn = '324';
                     Object.keys(parsed).forEach(id => {
                         const el = document.getElementById(id);
-                        if (el && id !== 'ttol-pitch') {
+                        if (el && id !== 'ttol-pitch' && !id.startsWith('sk-')) { // skattekalkulatoren lagrer sine egne felt, per satsår
                             if (el.type === 'checkbox') el.checked = parsed[id];
                             else el.value = parsed[id];
                         }
