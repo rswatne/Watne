@@ -39,6 +39,7 @@
 
     <link href="./style.css?v=20261104-garden" rel="stylesheet">
     <link href="./beta-all.css?v=6" rel="stylesheet">
+    <link href="./forside.css?v=1" rel="stylesheet">
     <script defer src="./js/pdfjs-loader.js?v=1"></script>
     <script defer src="./js/calculation-core.js?v=2"></script>
     <script defer src="./js/pwa-install.js?v=1"></script>
@@ -433,36 +434,54 @@
         
         <!-- ================= DASHBOARD ================= -->
         <section id="dashboard" class="tab-content active p-4 sm:p-6 lg:p-10 max-w-7xl mx-auto">
-            <section class="portal-hero" aria-labelledby="portal-title">
-                <img class="portal-hero-image" src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=2200&q=88" srcset="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=75 900w, https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1600&q=82 1600w, https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=2200&q=88 2200w" sizes="100vw" alt="Fagarbeider ved industrielt produksjonsutstyr" fetchpriority="high">
-                <div class="portal-hero-shade"></div>
-                <div class="portal-hero-content">
-                    <p class="portal-eyebrow">PRAKTISKE VERKTØY</p>
-                    <h1 id="portal-title">Verkstedsportalen</h1>
-                    <p class="portal-hero-copy">Fra måltall til maskin. Finn svaret, sjekk forutsetningene og kom videre med jobben.</p>
-                    <button type="button" class="portal-search-launch" onclick="apneSokModal()">
-                        <i data-lucide="search"></i>
-                        <span>Søk etter verktøy, dimensjon eller beregning</span>
-                        <kbd>Ctrl K</kbd>
-                    </button>
-                    <div class="portal-hero-links" aria-label="Populære verktøy">
-                        <a href="/cnc-kalkulator/">CNC-kalkulator <i data-lucide="arrow-up-right"></i></a>
-                        <a href="/verktoy-tabeller/">Gjenger & toleranser <i data-lucide="arrow-up-right"></i></a>
-                        <a href="/lonnskalkulator/">Skift og lønn <i data-lucide="arrow-up-right"></i></a>
+            <section class="fs-topp" aria-labelledby="fs-tittel">
+                <div class="fs-topp-inner">
+                    <div class="fs-start">
+                        <h1 id="fs-tittel">Hva skal du regne ut?</h1>
+                        <button type="button" class="fs-sok" onclick="apneSokModal()">
+                            <i data-lucide="search"></i>
+                            <span>Søk etter verktøy eller tabell</span>
+                            <kbd>Ctrl K</kbd>
+                        </button>
+                        <nav class="fs-snarveier" id="fs-snarveier" aria-label="Snarveier">
+                    <a class="fs-snarvei" href="#tools/threads" data-fs-tab="tools" data-fs-sub="threads"><i data-lucide="settings-2"></i><span>Gjenger og kjernehull</span></a>
+                    <a class="fs-snarvei" href="#tools/fits" data-fs-tab="tools" data-fs-sub="fits"><i data-lucide="maximize-2"></i><span>ISO-pasninger</span></a>
+                    <a class="fs-snarvei" href="#cnc/milling" data-fs-tab="cnc" data-fs-sub="milling"><i data-lucide="cpu"></i><span>Fresing og skjæredata</span></a>
+                    <a class="fs-snarvei" href="#cnc/turning" data-fs-tab="cnc" data-fs-sub="turning"><i data-lucide="cone"></i><span>Dreiing og konus</span></a>
+                    <a class="fs-snarvei" href="#tools/weight" data-fs-tab="tools" data-fs-sub="weight"><i data-lucide="weight"></i><span>Vekt av emne</span></a>
+                    <a class="fs-snarvei" href="#tools/math" data-fs-tab="tools" data-fs-sub="math"><i data-lucide="triangle-right"></i><span>PCD og trigonometri</span></a>
+                    <a class="fs-snarvei" href="#salary/oversikt" data-fs-tab="salary" data-fs-sub="oversikt"><i data-lucide="wallet"></i><span>Lønn og overtid</span></a>
+                    <a class="fs-snarvei" href="#ev/charging" data-fs-tab="ev" data-fs-sub="charging"><i data-lucide="plug-zap"></i><span>Lading av elbil</span></a>
+                        </nav>
                     </div>
+                    <form class="fs-kalk" id="fs-kalk" aria-labelledby="fs-kalk-tittel">
+                        <h2 id="fs-kalk-tittel">Turtall og mating</h2>
+                        <svg id="fs-tegning" viewBox="0 0 200 200" role="img" aria-label="Fres sett fra enden"></svg>
+                        <div class="fs-felter">
+                        <div class="fs-felt"><label for="fs-d">Diameter</label><div><input id="fs-d" type="number" inputmode="decimal" min="0" step="any" value="12"><span aria-hidden="true">mm</span></div></div>
+                        <div class="fs-felt"><label for="fs-vc">Skjærehastighet</label><div><input id="fs-vc" type="number" inputmode="decimal" min="0" step="any" value="150"><span aria-hidden="true">m/min</span></div></div>
+                        <div class="fs-felt"><label for="fs-z">Antall skjær</label><div><input id="fs-z" type="number" inputmode="decimal" min="1" step="1" value="4"><span aria-hidden="true">stk</span></div></div>
+                        <div class="fs-felt"><label for="fs-fz">Mating per tann</label><div><input id="fs-fz" type="number" inputmode="decimal" min="0" step="any" value="0.05"><span aria-hidden="true">mm</span></div></div>
+                        </div>
+                        <output class="fs-svar" for="fs-d fs-vc fs-z fs-fz">
+                            <span><b id="fs-n">–</b><small>o/min</small></span>
+                            <span><b id="fs-vf">–</b><small>mm/min</small></span>
+                        </output>
+                        <a class="fs-videre" href="#cnc/milling" data-fs-tab="cnc" data-fs-sub="milling">Materialer og flere skjæredata</a>
+                    </form>
                 </div>
             </section>
 
-            <div class="portal-live-heading">
-                <div><p class="portal-section-kicker">DIN ARBEIDSBENK</p><h2>Fortsett der du slapp</h2></div>
-                <button type="button" onclick="apneWidgetModal()" aria-label="Tilpass arbeidsbenken" title="Tilpass arbeidsbenken"><i data-lucide="sliders-horizontal"></i></button>
+            <div class="portal-live-heading" id="fs-benk">
+                <h2>Din oversikt</h2>
+                <button type="button" onclick="apneWidgetModal()" aria-label="Tilpass kortene" title="Tilpass kortene"><i data-lucide="sliders-horizontal"></i></button>
             </div>
 
             <!-- DYNAMISK SANNTIDSKORT-CONTAINER -->
             <div id="dash-widgets-grid" class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4 mb-8">
                 <div id="widget-netto" data-widget-id="netto" class="dash-widget bg-white/90 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200/90 dark:border-slate-800 rounded-2xl p-4 cursor-pointer hover:border-brand-500 transition-all group">
                     <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-1">
-                        <span>NETTO UTBETALT</span>
+                        <span>Netto utbetalt</span>
                         <i data-lucide="wallet" class="w-4 h-4 text-brand-500 group-hover:scale-110 transition-transform"></i>
                     </div>
                     <p id="dash-kpi-netto" class="text-xl sm:text-2xl font-mono font-extrabold text-slate-900 dark:text-white truncate">0,00 kr</p>
@@ -471,7 +490,7 @@
 
                 <div id="widget-timebank" data-widget-id="timebank" class="dash-widget bg-white/90 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200/90 dark:border-slate-800 rounded-2xl p-4 cursor-pointer hover:border-indigo-500 transition-all group">
                     <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-1">
-                        <span>TIMEBANK SALDO</span>
+                        <span>Timebank</span>
                         <i data-lucide="clock" class="w-4 h-4 text-indigo-500 group-hover:scale-110 transition-transform"></i>
                     </div>
                     <p id="dash-kpi-timebank" class="text-xl sm:text-2xl font-mono font-extrabold text-indigo-600 dark:text-indigo-400">+ 0,0 t</p>
@@ -480,7 +499,7 @@
 
                 <div id="widget-week" data-widget-id="week" class="dash-widget bg-white/90 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200/90 dark:border-slate-800 rounded-2xl p-4 cursor-pointer hover:border-emerald-500 transition-all group">
                     <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-1">
-                        <span>UKENUMMER & DAGER</span>
+                        <span>Uke og arbeidsdager</span>
                         <i data-lucide="calendar-days" class="w-4 h-4 text-emerald-500 group-hover:scale-110 transition-transform"></i>
                     </div>
                     <p id="dash-kpi-week" class="text-xl sm:text-2xl font-mono font-extrabold text-emerald-600 dark:text-emerald-400 truncate">Uke --</p>
@@ -489,7 +508,7 @@
 
                 <div id="widget-cnc" data-widget-id="cnc" class="dash-widget bg-white/90 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200/90 dark:border-slate-800 rounded-2xl p-4 cursor-pointer hover:border-blue-500 transition-all group">
                     <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-1">
-                        <span>SISTE CNC-UTREGNING</span>
+                        <span>Siste CNC-utregning</span>
                         <i data-lucide="cpu" class="w-4 h-4 text-blue-500 group-hover:scale-110 transition-transform"></i>
                     </div>
                     <p id="dash-kpi-cnc-val" class="text-xl sm:text-2xl font-mono font-extrabold text-blue-600 dark:text-blue-400 truncate">4775 RPM | F1146</p>
@@ -498,7 +517,7 @@
 
                 <div id="widget-thread" data-widget-id="thread" class="dash-widget bg-white/90 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200/90 dark:border-slate-800 rounded-2xl p-4 cursor-pointer hover:border-amber-500 transition-all group">
                     <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-1">
-                        <span>AKTIV GJENGE</span>
+                        <span>Valgt gjenge</span>
                         <i data-lucide="settings-2" class="w-4 h-4 text-amber-500 group-hover:scale-110 transition-transform"></i>
                     </div>
                     <p id="dash-kpi-thread" class="text-xl sm:text-2xl font-mono font-extrabold text-amber-600 dark:text-amber-400 truncate">M10 → Ø8.5</p>
@@ -507,7 +526,7 @@
 
                 <div id="widget-isofit" data-widget-id="isofit" class="dash-widget bg-white/90 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200/90 dark:border-slate-800 rounded-2xl p-4 cursor-pointer hover:border-emerald-500 transition-all group">
                     <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-1">
-                        <span>ISO-PASNING (SIKTEMÅL)</span>
+                        <span>ISO-pasning, siktemål</span>
                         <i data-lucide="maximize-2" class="w-4 h-4 text-emerald-500 group-hover:scale-110 transition-transform"></i>
                     </div>
                     <p id="dash-kpi-isofit" class="text-xl sm:text-2xl font-mono font-extrabold text-emerald-600 dark:text-emerald-400 truncate">Ø40 H7 → 40.0125</p>
@@ -516,7 +535,7 @@
 
                 <div id="widget-power" data-widget-id="power" class="dash-widget bg-white/90 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200/90 dark:border-slate-800 rounded-2xl p-4 cursor-pointer hover:border-teal-500 transition-all group">
                     <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-1">
-                        <span>STRØMSATS & ELBIL</span>
+                        <span>Strømsats og elbil</span>
                         <i data-lucide="zap" class="w-4 h-4 text-teal-500 group-hover:scale-110 transition-transform"></i>
                     </div>
                     <p id="dash-kpi-power" class="text-xl sm:text-2xl font-mono font-extrabold text-teal-600 dark:text-teal-400 truncate">1,30 kr/kWh</p>
@@ -526,7 +545,7 @@
                 <!-- EKSTRA VALGFRIE SANNTIDSKORT -->
                 <div id="widget-overtime" data-widget-id="overtime" class="dash-widget bg-white/90 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200/90 dark:border-slate-800 rounded-2xl p-4 cursor-pointer hover:border-rose-500 transition-all group">
                     <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-1">
-                        <span>OVERTID DENNE MND</span>
+                        <span>Overtid denne måneden</span>
                         <i data-lucide="flame" class="w-4 h-4 text-rose-500 group-hover:scale-110 transition-transform"></i>
                     </div>
                     <p id="dash-kpi-ot-brutto" class="text-xl sm:text-2xl font-mono font-extrabold text-rose-600 dark:text-rose-400 truncate">0,00 kr</p>
@@ -535,7 +554,7 @@
 
                 <div id="widget-coolant" data-widget-id="coolant" class="dash-widget bg-white/90 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200/90 dark:border-slate-800 rounded-2xl p-4 cursor-pointer hover:border-cyan-500 transition-all group">
                     <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-1">
-                        <span>KJØLEVÆSKE (BRIX)</span>
+                        <span>Kjølevæske (Brix)</span>
                         <i data-lucide="droplets" class="w-4 h-4 text-cyan-500 group-hover:scale-110 transition-transform"></i>
                     </div>
                     <p id="dash-kpi-coolant" class="text-xl sm:text-2xl font-mono font-extrabold text-cyan-600 dark:text-cyan-400 truncate">4.9 %</p>
@@ -552,44 +571,26 @@
                     <input id="dash-quick-note" type="hidden">
                 </div>
             </div>
-            <nav id="tool-directory" aria-label="Verktøy og kalkulatorer" class="mt-6 border-t border-slate-200 dark:border-slate-800 pt-6">
-                <h2 class="text-lg font-extrabold text-slate-900 dark:text-white mb-2">Gratis kalkulatorer og verktøy</h2>
-                <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Velg verktøy etter oppgaven. På verktøysidene kan du lese hva beregningene bygger på og hvilke forutsetninger og begrensninger som gjelder.</p>
-                <ul class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
-                    <li class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/60 p-4">
-                        <a class="font-bold text-brand-700 dark:text-brand-400" href="/cnc-kalkulator/">CNC-kalkulator</a>
-                        <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Beregn turtall og mating for fresing og dreiing, og finn verdier for blant annet gjenger og konus. Bruk verktøyprodusentens data og maskinens grenser som fasit.</p>
-                    </li>
-                    <li class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/60 p-4">
-                        <a class="font-bold text-brand-700 dark:text-brand-400" href="/verktoy-tabeller/">Verkstedverktøy</a>
-                        <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Slå opp blant annet kjernehull, gjenger, pasninger og toleranser. Kontroller alltid dimensjon og standard mot tegningen for jobben.</p>
-                    </li>
-                    <li class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/60 p-4">
-                        <a class="font-bold text-brand-700 dark:text-brand-400" href="/lonnskalkulator/">Lønnskalkulator</a>
-                        <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Hold oversikt over vakter, tillegg, overtid og timebank. Legg inn satsene fra din egen avtale; lønns- og skattebeløp er estimater, ikke en lønnsslipp.</p>
-                    </li>
-                    <li class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/60 p-4">
-                        <a class="font-bold text-brand-700 dark:text-brand-400" href="/privatokonomi/">Privatøkonomi</a>
-                        <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Få oversikt over budsjett, lån, sparing, gjeld og faste utgifter ved å prøve ut egne tall og forutsetninger.</p>
-                    </li>
-                    <li class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/60 p-4">
-                        <a class="font-bold text-brand-700 dark:text-brand-400" href="/strom-elbil/">Strøm og elbil</a>
-                        <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Anslå strømforbruk, ladetid og kostnad fra effekt, forbruk og pris du selv oppgir. Resultatet er ikke en strømregning eller garanti for rekkevidde.</p>
-                    </li>
-                    <li class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/60 p-4">
-                        <a class="font-bold text-brand-700 dark:text-brand-400" href="/mengdekalkulator/">Mengdekalkulator</a>
-                        <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Beregn mengder til maling, gulv, flis, betong, blandingsforhold og oppskrifter. Juster målene og svinnet etter prosjektet ditt.</p>
-                    </li>
-                    <li class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/60 p-4">
-                        <a class="font-bold text-brand-700 dark:text-brand-400" href="/dato-tid/">Dato- og tidskalkulator</a>
-                        <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Regn på tidsrom, arbeidstid over midnatt, arbeidsdager og ISO-ukenummer. Helligdager og lokale fridager må legges til manuelt.</p>
-                    </li>
-                    <li class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/60 p-4">
-                        <a class="font-bold text-brand-700 dark:text-brand-400" href="/hage-utendors/">Hage og utendørs</a>
-                        <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Anslå gjødsel, jord og grus, vanning, planteavstand og gjerde. Følg alltid doseringen og anvisningen på produktet.</p>
-                    </li>
-                </ul>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-4"><a class="text-brand-600 dark:text-brand-400" href="/om/">Om</a> · <a class="text-brand-600 dark:text-brand-400" href="/personvern/">Personvern</a> · <a class="text-brand-600 dark:text-brand-400" href="/kontakt/">Kontakt</a></p>
+            <nav id="fs-katalog" aria-label="Alle verktøy">
+                <div>
+                    <h2>I verkstedet</h2>
+                    <ul>
+                        <li><a href="/cnc-kalkulator/"><strong>CNC-kalkulator</strong><span>Turtall, mating, gjenger og konus</span></a></li>
+                        <li><a href="/verktoy-tabeller/"><strong>Verkstedverktøy</strong><span>Kjernehull, pasninger, toleranser og vekt</span></a></li>
+                        <li><a href="/mengdekalkulator/"><strong>Mengdekalkulator</strong><span>Maling, gulv, flis, betong og blanding</span></a></li>
+                        <li><a href="/hage-utendors/"><strong>Hage og utendørs</strong><span>Jord, grus, gjødsel, vanning og gjerde</span></a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Lønn og hverdag</h2>
+                    <ul>
+                        <li><a href="/lonnskalkulator/"><strong>Lønnskalkulator</strong><span>Vakter, overtid, timebank og skatt</span></a></li>
+                        <li><a href="/privatokonomi/"><strong>Privatøkonomi</strong><span>Budsjett, lån, sparing og gjeld</span></a></li>
+                        <li><a href="/strom-elbil/"><strong>Strøm og elbil</strong><span>Forbruk, ladetid og kostnad</span></a></li>
+                        <li><a href="/dato-tid/"><strong>Dato- og tidskalkulator</strong><span>Arbeidstid, arbeidsdager og ukenummer</span></a></li>
+                    </ul>
+                </div>
+                <p>Resultatene er veiledende. Kontroller mot tegning, produsentens data og egne avtaler.</p>
             </nav>
         </section>
 
@@ -2509,7 +2510,7 @@
     </nav>
 
     <!-- MAIN JAVASCRIPT -->
-    <script defer src="./js/app-shell.js?v=3"></script>
+    <script defer src="./js/app-shell.js?v=4"></script>
     <script defer src="./js/salary-app.js?v=1"></script>
     <script defer src="./js/cnc-tools-app.js?v=1"></script>
     <script defer src="./js/app.js?v=20261201-split-modules"></script>
@@ -2522,6 +2523,7 @@
     <script defer src="./js/lonn-faktabokser.js?v=1"></script>
     <script defer src="./js/personal-finance.js?v=20261201-tested-loan-payment"></script>
     <script defer src="./js/salary-comparison.js?v=20261201-local-pdfjs"></script>
+    <script defer src="./js/forside.js?v=1"></script>
     <script src="./beta-layout.js?v=14"></script>
 
 </body>

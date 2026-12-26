@@ -1,9 +1,10 @@
-const CACHE_NAME = "watne-shell-v7";
+const CACHE_NAME = "watne-shell-v8";
 const APP_SHELL = [
   "/",
   "/manifest.json",
   "/style.css",
   "/beta-all.css",
+  "/forside.css",
   "/fonts.css",
   "/assets/lucide.min.js",
   "/assets/pdfjs/pdf.min.mjs",
@@ -12,7 +13,7 @@ const APP_SHELL = [
   "/js/calculation-core.js?v=2",
   "/js/pwa-install.js?v=1",
   "/js/pwa.js?v=1",
-  "/js/app-shell.js?v=3",
+  "/js/app-shell.js?v=4",
   "/js/salary-app.js?v=1",
   "/js/cnc-tools-app.js?v=1",
   "/js/app.js?v=20261201-split-modules",
@@ -21,6 +22,7 @@ const APP_SHELL = [
   "/js/amount-planner.js?v=20261020-lazy-tab-calculations",
   "/js/datetime-tools.js?v=20261201-tested-date-core",
   "/js/garden-tools.js?v=1",
+  "/js/forside.js?v=1",
   "/js/skattekalkulator.js?v=10",
   "/js/lonn-faktabokser.js?v=1",
   "/js/personal-finance.js?v=20261201-tested-loan-payment",
