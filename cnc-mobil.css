@@ -1,0 +1,64 @@
+/* Maskineringssiden på mobil. PC-visningen er uendret. */
+.cnc-velger, .cnc-kort-navn { display: none; }
+.cnc-info > summary { list-style: none; }
+.cnc-info > summary::-webkit-details-marker { display: none; }
+@media (min-width: 768px) { .cnc-info > summary { pointer-events: none; } }
+
+@media (max-width: 767px) {
+    body[data-layout="hyper"] #cnc.active { display: flex; flex-direction: column; padding-top: 0.4rem !important; }
+
+    /* Topp: fanene sier hvor du er, så tittelen er bare for skjermlesere. «Vis alle» ligger under kalkulatoren. */
+    #cnc > header { display: contents; }
+    #cnc > header > div:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    #cnc > header > div:last-child { order: 1; margin: 1rem 0 0; }
+    #cnc > .app-info { order: 2; }
+
+    #cnc-swipe-hint { display: none; }
+    body[data-layout="hyper"] #cnc #cnc-subtab-bar { border-radius: 0; background: none !important; box-shadow: none; display: grid; margin: 0 0 0.75rem; padding: 0; grid-template-columns: repeat(3, 1fr); gap: 0; overflow: visible; border-bottom: 1px solid var(--portal-rule); }
+    body.classic-subtabs[data-layout="hyper"] #cnc #cnc-subtab-bar { display: none; }
+    body[data-layout="hyper"] #cnc #cnc-subtab-bar > button { margin: 0 !important; padding: 0 0.25rem; color: var(--portal-muted) !important; background: none !important; border: 0; border-bottom: 3px solid transparent !important; border-radius: 0 !important; box-shadow: none !important; font-size: 1rem; }
+    body[data-layout="hyper"] #cnc #cnc-subtab-bar > button.bg-blue-500 { color: var(--portal-ink) !important; border-bottom-color: var(--portal-red) !important; }
+    body[data-layout="hyper"] #cnc #cnc-subtab-bar > button.bg-blue-500 span { color: var(--portal-ink) !important; }
+    .cnc-langt-navn { display: none; }
+    .cnc-kort-navn { display: inline; }
+
+    /* Velgeren */
+    body:not(.classic-subtabs) .cnc-velger { display: flex; margin-bottom: 0.75rem; flex-wrap: wrap; gap: 0.4rem; }
+    .cnc-velger button { padding: 0 0.8rem; color: var(--portal-ink); background: var(--portal-surface); border: 1px solid var(--portal-rule); border-radius: 0.3rem; font-size: 0.875rem; font-weight: 600; }
+    .cnc-velger button[aria-pressed="true"] { color: #fffefa; background: #17191a; border-color: #17191a; }
+    html.dark .cnc-velger button { color: #f3f2ed; background: #202222; border-color: #4a4e4c; }
+    html.dark .cnc-velger button[aria-pressed="true"] { color: #17191a; background: #f7d64b; border-color: #f7d64b; }
+    #cnc :is(.cnc-velger, #cnc-subtab-bar) button:focus-visible { outline: 2px solid var(--portal-blue); outline-offset: 2px; }
+    body:not(.classic-subtabs) #cnc .cnc-gjemt { display: none; }
+
+    /* Kortene */
+    #cnc .pers-input { padding: 0.75rem 1rem 1rem; scroll-margin-top: 5rem; }
+    #cnc .pers-input > p { margin-bottom: 1rem; padding-bottom: 0.75rem; }
+
+    /* Skjæredata: to felt i bredden og svarene samlet */
+    body[data-layout="hyper"] #cnc #card-cnc-rct > section { margin-bottom: 0; padding: 0 !important; background: none !important; border: 0 !important; }
+    body[data-layout="hyper"] #cnc #card-cnc-rct > section > h4 { display: none; }
+    body[data-layout="hyper"] #cnc #card-cnc-rct > section > .grid { grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+    body[data-layout="hyper"] #cnc #card-cnc-rct > section:first-of-type > .grid { margin-top: 0.75rem; align-items: end; }
+    body[data-layout="hyper"] #cnc #card-cnc-rct > section > .grid > .sm\:col-span-2:has(select) { grid-column: 1 / -1; }
+    body[data-layout="hyper"] #cnc #card-cnc-rct label[for="rct-enabled"] { margin-top: 0.7rem; padding: 0.55rem 0; }
+    body[data-layout="hyper"] #cnc #card-cnc-rct > section:last-of-type { padding-top: 0.9rem !important; border-top: 2px solid var(--portal-ink) !important; border-radius: 0 !important; }
+    body[data-layout="hyper"] #cnc #card-cnc-rct > section:last-of-type > .grid { gap: 0 1rem; }
+    body[data-layout="hyper"] #cnc #card-cnc-rct > section:last-of-type > .grid > div { padding: 0.5rem 0; background: none !important; border: 0 !important; border-bottom: 1px solid var(--portal-rule) !important; border-radius: 0 !important; }
+    body[data-layout="hyper"] #cnc #card-cnc-rct > section:last-of-type > .grid > .sm\:col-span-2 { flex-direction: column; align-items: flex-start; gap: 0.2rem; }
+    body[data-layout="hyper"] #cnc #card-cnc-rct > section:last-of-type > .grid > div:not(.sm\:col-span-2) { grid-column: 1 / -1; }
+
+    /* Forklaringen */
+    #cnc .app-info > section { margin: 0; padding: 0; border-bottom: 1px solid var(--portal-rule); }
+    .cnc-info > summary { display: flex; min-height: 3.1rem; align-items: center; justify-content: space-between; gap: 1rem; cursor: pointer; }
+    .cnc-info > summary h3 { margin: 0 !important; }
+    .cnc-info > summary::after { width: 0.55rem; height: 0.55rem; margin-right: 0.25rem; flex: none; border: solid var(--portal-muted); border-width: 0 2px 2px 0; content: ""; transform: rotate(45deg); }
+    .cnc-info[open] > summary::after { transform: rotate(-135deg); }
+    .cnc-info[open] { padding-bottom: 1rem; }
+}
+
+/* Tydeligere svar, knapper og enheter på mobil */
+@media (max-width: 767px) {
+    html:not(.dark) body[data-layout="hyper"] #cnc .pers-input :is([class*="text-brand-"], [class*="text-amber-"]):not(svg) { color: #b03018 !important; }
+    html.dark body[data-layout="hyper"] #cnc .pers-input [class*="text-slate-5"] { color: #b8bab6 !important; }
+}

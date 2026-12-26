@@ -878,6 +878,7 @@
                 if (target.subtab.classList.contains('ev-tab-content')) switchEvTab(target.subtab.id.replace('etab-', ''));
                 if (target.subtab.classList.contains('salary-tab-content')) switchSalaryTab(target.subtab.id.replace('stab-', ''));
             }
+            if (target.card?.id) window.visCncKort?.(target.card.id);
             requestAnimationFrame(() => (target.card || target.subtab)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
         }
 

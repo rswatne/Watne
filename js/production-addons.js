@@ -22,7 +22,7 @@
         const subBar = document.getElementById('cnc-subtab-bar');
         if (subBar && !document.getElementById('btn-cnc-print3d')) {
             subBar.insertAdjacentHTML('beforeend', `
-                <button onclick="switchCncTab('print3d')" id="btn-cnc-print3d" class="cnc-tab-btn px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition-all text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 snap-start">🖨️ 3D-Print & Prototype</button>
+                <button onclick="switchCncTab('print3d')" id="btn-cnc-print3d" class="cnc-tab-btn px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition-all text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 snap-start"><span class="cnc-langt-navn">🖨️ 3D-Print & Prototype</span><span class="cnc-kort-navn">3D-print</span></button>
             `);
         }
 
@@ -493,7 +493,8 @@
                 }
 
                 if (cardEl) {
-                    cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    window.visCncKort?.(cardEl.id);
+                    cardEl.scrollIntoView({ behavior: 'smooth', block: cardEl.offsetHeight > window.innerHeight * 0.7 ? 'start' : 'center' });
                     cardEl.classList.add('card-search-highlight');
                     setTimeout(() => cardEl.classList.remove('card-search-highlight'), 2400);
                 }
